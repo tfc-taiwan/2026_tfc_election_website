@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "tucheng-election-dispute-not-ballot-theft",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "網傳「土城民眾選票遭冒領」，當天確實有發生選務糾紛，但與冒領無關",
+      "description": "網路流傳民眾在土城第2054投票所投票時，發生選票被冒領，並宣稱官方回應是「選務人員疏失」。經向土城區公所，以及該投票所主任管理員、主任監察員及警局查證，當天並沒有接獲民眾反映；新北市選委會也指出，沒有接到選票冒領通報，且也沒有對外回應「選務人員疏失」。",
+      "date": "2026-11-29",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4419-1.jpg",
+        "alt": "網傳「土城民眾選票遭冒領」，當天確實有發生選務糾紛，但與冒領無關"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "referendum-ballot-election-voting-procedure-fact-check",
       "kind": "analysis",
       "category": "公投議題",
@@ -1153,6 +1168,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "tucheng-election-dispute-not-ballot-theft",
+          "title": "網傳「土城民眾選票遭冒領」，當天確實有發生選務糾紛，但與冒領無關"
+        },
         {
           "slug": "referendum-ballot-election-voting-procedure-fact-check",
           "title": "【聚焦選務爭議】公投票要自己開口才有？ 公投票和選舉票應一次發給，選務人員無須主動問"
