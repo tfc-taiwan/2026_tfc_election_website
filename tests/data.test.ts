@@ -60,10 +60,9 @@ test('latest reports are ordered by source publication date and existing editori
     'uv-light-invisible-ink-voting-rumor',
     'chiang-you-ching-not-voting-comment',
     'taiwan-election-counting-system-security-manual-vote-counting',
-    'golden-horse-awards-2026-funding',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-28', '2026-11-28', '2026-11-27', '2026-11-27', '2026-11-27', '2026-11-27',
+    '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-28', '2026-11-28', '2026-11-27', '2026-11-27', '2026-11-27',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
