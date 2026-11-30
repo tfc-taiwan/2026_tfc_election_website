@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正",
+      "description": "九合一選舉落幕後，社群流傳台北信義區第808投開票所影片，內容顯示唱出3號沈伯洋1票，記票員卻劃記蔣萬安得1票，引發網友質疑作票。查證發現，當時確實劃記有誤，但當場就已發現並更正。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4424-0-1024x1024.jpg",
+        "alt": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "wenshan-polling-station-vote-count-error-corrected",
       "kind": "report",
       "category": "地方選舉",
@@ -1198,6 +1213,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+          "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+        },
         {
           "slug": "wenshan-polling-station-vote-count-error-corrected",
           "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
