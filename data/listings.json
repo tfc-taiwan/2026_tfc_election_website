@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果",
+      "description": "2026年九合一選舉落幕，網傳台中市南屯國小0909投開票所選務人員自行將原住民議員票數取出整票做紀錄，並未照開票流程唱票、亮票。查證後發現，該選務人員確實有自行整理原住民議員票數，後續經糾正，有重新按流程唱票、開票，選舉票數和結果並未受影響，選委會表示將加強教育訓練。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4422-1.jpg",
+        "alt": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "tucheng-election-dispute-not-ballot-theft",
       "kind": "report",
       "category": "地方選舉",
@@ -1168,6 +1183,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
+          "title": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果"
+        },
         {
           "slug": "tucheng-election-dispute-not-ballot-theft",
           "title": "網傳「土城民眾選票遭冒領」，當天確實有發生選務糾紛，但與冒領無關"
