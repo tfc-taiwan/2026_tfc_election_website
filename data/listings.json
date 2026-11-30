@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "wenshan-polling-station-vote-count-error-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統",
+      "description": "有網傳貼文指出，文山區投票所計算市長得票數時，將蔣萬安得票數「461票」誤植成「561票」，並指出這種錯誤可能會影響選舉的正確性，應驗票。經查，投開票所確實偶有計算錯誤情事，但中選會系統有相關的防呆機制，若得票數加總超過實際領票人數，無法成功登錄，不致影響計票正確性。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4423-1.jpg",
+        "alt": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
       "kind": "report",
       "category": "地方選舉",
@@ -1183,6 +1198,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "wenshan-polling-station-vote-count-error-corrected",
+          "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
+        },
         {
           "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
           "title": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果"

@@ -52,6 +52,7 @@ test('all listing references resolve to unique, matching report files and local 
 test('latest reports are ordered by source publication date and existing editorial content remains ready', () => {
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => item.slug), [
+    'wenshan-polling-station-vote-count-error-corrected',
     'taichung-nantun-election-vote-counting-irregularity-corrected',
     'tucheng-election-dispute-not-ballot-theft',
     'referendum-ballot-election-voting-procedure-fact-check',
@@ -59,10 +60,9 @@ test('latest reports are ordered by source publication date and existing editori
     'pingtung-ligang-referendum-voting-guidance-rumor',
     'uv-light-invisible-ink-voting-rumor',
     'chiang-you-ching-not-voting-comment',
-    'taiwan-election-counting-system-security-manual-vote-counting',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-28', '2026-11-28', '2026-11-27', '2026-11-27', '2026-11-27',
+    '2026-11-30', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-28', '2026-11-28', '2026-11-27', '2026-11-27',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
@@ -148,7 +148,7 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 69);
+  assert.equal(data.stories.length, 70);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
