@@ -106,6 +106,7 @@ export const listingsSchema = z.object({
 const inline = z.object({ text, href: z.url().refine(value => /^https?:\/\//.test(value)).optional(), bold: z.boolean().optional(), italic: z.boolean().optional() });
 export const contentBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('paragraph'), content: z.array(inline).min(1) }),
+  z.object({ type: z.literal('note'), content: z.array(inline).min(1) }),
   z.object({ type: z.literal('heading'), level: z.union([z.literal(3), z.literal(4)]), content: z.array(inline).min(1) }),
   z.object({ type: z.literal('list'), ordered: z.boolean(), items: z.array(z.array(inline).min(1)).min(1) }),
   z.object({ type: z.literal('image'), image, caption: text.optional() }),
