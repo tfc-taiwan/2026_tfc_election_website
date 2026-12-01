@@ -428,6 +428,7 @@ function ContentBlocks({ blocks, trimParagraphEdges = false }: { blocks: Content
       }
       return content.length ? <p key={index}><InlineContent content={content} /></p> : null;
     }
+    if (block.type === 'note') return <aside className="editor-note"><p><InlineContent content={block.content} /></p></aside>;
     if (block.type === 'heading') {
       const Heading = block.level === 3 ? 'h3' : 'h4';
       return <Heading key={index}><InlineContent content={block.content} /></Heading>;

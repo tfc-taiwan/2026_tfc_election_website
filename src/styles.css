@@ -1012,3 +1012,8 @@ main > section.section-padding:not(.hero) .section-heading {
     margin-bottom: 32px;
   }
 }
+
+
+/* Editorial note used to distinguish editor's notes from the article body. */
+.editor-note { margin: 0 0 24px; padding: 18px 22px; border-left: 4px solid var(--ink-20); border-radius: 4px; background: #f2f2f0; color: var(--ink-70); }
+.editor-note p { margin: 0; white-space: pre-line; }
