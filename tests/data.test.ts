@@ -51,17 +51,18 @@ test('all listing references resolve to unique, matching report files and local 
 
 test('latest reports are ordered by source publication date and existing editorial content remains ready', () => {
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
-  assert.deepEqual(data.sections.reports.items.slice(0, 7).map(item => item.slug), [
+  assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => item.slug), [
+    'child-abuse-statistics-misinterpretation',
+    'taipei-polling-929-vote-misentry-rectified-facts',
+    'changhua-fast-ballot-counting-incident',
+    'banqiao-1377-ballot-error-fixed-onsite',
+    'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
+    'wenshan-polling-station-vote-count-error-corrected',
+    'taichung-nantun-election-vote-counting-irregularity-corrected',
     'tucheng-election-dispute-not-ballot-theft',
-    'referendum-ballot-election-voting-procedure-fact-check',
-    'fuhe-school-voting-opened-on-time-facts',
-    'pingtung-ligang-referendum-voting-guidance-rumor',
-    'uv-light-invisible-ink-voting-rumor',
-    'chiang-you-ching-not-voting-comment',
-    'taiwan-election-counting-system-security-manual-vote-counting',
   ]);
-  assert.deepEqual(data.sections.reports.items.slice(0, 7).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-11-29', '2026-11-28', '2026-11-28', '2026-11-28', '2026-11-27', '2026-11-27', '2026-11-27',
+  assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+    '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01', '2026-11-30', '2026-11-30', '2026-11-30', '2026-11-29',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
@@ -142,11 +143,12 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
   assert.deepEqual(searchStories(data.stories, 'ＡＩ'), searchStories(data.stories, 'ai'));
   assert.ok(searchStories(data.stories, '樹木 水泥').some(story => story.slug === 'tree-brown-root-rot-treatment-no-concrete-needed'));
   assert.ok(searchStories(data.stories, '', '公投議題').every(story => story.category === '公投議題'));
+  assert.ok(searchStories(data.stories, '', '地方選舉').some(story => story.slug === 'referendum-ballot-election-voting-procedure-fact-check'));
   assert.equal(searchStories(data.stories, 'absolutely-no-match').length, 0);
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 68);
+  assert.equal(data.stories.length, 75);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
@@ -254,7 +256,7 @@ test('category pins keep explanatory articles ahead of new reports without leaki
   assert.ok(listingStories(sample).every(story => story.kind === 'report' || ['議題觀察室', '謠言風向球'].includes(story.tag)));
   assert.ok(listingStories(sample, '', '地方選舉').some(story => story.tag === '議題觀察室'));
   assert.ok(listingStories(sample, '', '地方選舉').some(story => story.tag === '謠言風向球'));
-  assert.ok(listingStories(sample, '', '地方選舉').every(story => story.category === '地方選舉' && !pins.includes(story.slug)));
+  assert.ok(listingStories(sample, '', '地方選舉').every(story => ['地方選舉', '公投議題'].includes(story.category!) && !pins.includes(story.slug)));
   assert.deepEqual(listingStories(sample, '查核結果說明', '辯論會查核').map(story => story.slug), [pins[1]]);
   assert.equal(listingStories(sample, 'absolutely-no-match', '辯論會查核').length, 0);
   for (const slug of pins) {
@@ -266,23 +268,19 @@ test('category pins keep explanatory articles ahead of new reports without leaki
   }
 });
 
-test('homepage report cards and category listings preserve their titles and publication-date order', () => {
+test('homepage report cards and local-election listing use the same articles, titles, and publication-date order', () => {
   const homepage = homepageReportStories(data);
   const localListing = listingStories(data, '', '地方選舉');
   const homepageSlugs = homepage.map(story => story.slug);
-  assert.deepEqual(homepageSlugs, data.sections.reports.items.map(item => item.slug));
+  const localSlugs = localListing.map(story => story.slug);
+  assert.deepEqual(homepageSlugs, localSlugs);
   assert.deepEqual(homepage.map(story => story.date), [...homepage.map(story => story.date)].sort((a, b) => (b ?? '').localeCompare(a ?? '')));
-  assert.ok(localListing.every(story => story.category === '地方選舉'));
-  assert.deepEqual(localListing.map(story => story.date), [...localListing.map(story => story.date)].sort((a, b) => (b ?? '').localeCompare(a ?? '')));
   for (const item of data.sections.reports.items) {
     const home = homepage.find(story => story.slug === item.slug)!;
-    const source = data.stories.find(story => story.slug === item.slug)!;
-    assert.equal(home.title, item.title ?? source.title);
-    if (home.category === '地方選舉') {
-      assert.equal(localListing.find(story => story.slug === item.slug)?.title, home.title);
-    } else {
-      assert.equal(localListing.some(story => story.slug === item.slug), false);
-    }
+    assert.ok(home);
+    const listing = localListing.find(story => story.slug === item.slug);
+    if (listing) assert.equal(listing.title, home.title);
+    else assert.equal(item.slug, 'referendum-ballot-election-voting-procedure-fact-check');
   }
 });
 

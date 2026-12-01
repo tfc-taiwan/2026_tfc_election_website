@@ -160,6 +160,99 @@
   },
   "stories": [
     {
+      "slug": "child-abuse-statistics-misinterpretation",
+      "title": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解",
+      "date": "2026-12-01",
+      "kind": "analysis",
+      "tag": "議題觀察室",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/202612010.jpg",
+        "alt": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解"
+      }
+    },
+    {
+      "slug": "taipei-polling-929-vote-misentry-rectified-facts",
+      "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數",
+      "date": "2026-12-01",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4425-1-1024x1024.jpg",
+        "alt": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
+      }
+    },
+    {
+      "slug": "changhua-fast-ballot-counting-incident",
+      "title": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常",
+      "date": "2026-12-01",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4426-1-1024x1024.jpg",
+        "alt": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常"
+      }
+    },
+    {
+      "slug": "banqiao-1377-ballot-error-fixed-onsite",
+      "title": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正",
+      "date": "2026-12-01",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4427-1-1024x1024.jpg",
+        "alt": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
+      }
+    },
+    {
+      "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正",
+      "description": "九合一選舉落幕後，社群流傳台北信義區第808投開票所影片，內容顯示唱出3號沈伯洋1票，記票員卻劃記蔣萬安得1票，引發網友質疑作票。查證發現，當時確實劃記有誤，但當場就已發現並更正。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4424-0-1024x1024.jpg",
+        "alt": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
+      "slug": "wenshan-polling-station-vote-count-error-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統",
+      "description": "有網傳貼文指出，文山區投票所計算市長得票數時，將蔣萬安得票數「461票」誤植成「561票」，並指出這種錯誤可能會影響選舉的正確性，應驗票。經查，投開票所確實偶有計算錯誤情事，但中選會系統有相關的防呆機制，若得票數加總超過實際領票人數，無法成功登錄，不致影響計票正確性。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4423-1.jpg",
+        "alt": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
+      "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果",
+      "description": "2026年九合一選舉落幕，網傳台中市南屯國小0909投開票所選務人員自行將原住民議員票數取出整票做紀錄，並未照開票流程唱票、亮票。查證後發現，該選務人員確實有自行整理原住民議員票數，後續經糾正，有重新按流程唱票、開票，選舉票數和結果並未受影響，選委會表示將加強教育訓練。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4422-1.jpg",
+        "alt": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "tucheng-election-dispute-not-ballot-theft",
       "kind": "report",
       "category": "地方選舉",
@@ -1165,10 +1258,37 @@
       "title": "最新查核報告",
       "categories": [
         "地方選舉",
-        "公投議題",
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "child-abuse-statistics-misinterpretation",
+          "title": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解"
+        },
+        {
+          "slug": "taipei-polling-929-vote-misentry-rectified-facts",
+          "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
+        },
+        {
+          "slug": "changhua-fast-ballot-counting-incident",
+          "title": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常"
+        },
+        {
+          "slug": "banqiao-1377-ballot-error-fixed-onsite",
+          "title": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
+        },
+        {
+          "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+          "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+        },
+        {
+          "slug": "wenshan-polling-station-vote-count-error-corrected",
+          "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
+        },
+        {
+          "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
+          "title": "台中市南屯國小有選務人員自行整理原住民議員票數，但經糾正後，重新按開票流程進行，未影響選舉票數和結果"
+        },
         {
           "slug": "tucheng-election-dispute-not-ballot-theft",
           "title": "網傳「土城民眾選票遭冒領」，當天確實有發生選務糾紛，但與冒領無關"
