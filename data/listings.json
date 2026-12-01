@@ -169,7 +169,9 @@
       "image": {
         "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/202612010.jpg",
         "alt": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解"
-      }
+      },
+      "description": "兒虐議題在2026年台北市長選舉攻防中備受矚目。9月時民進黨台北市長候選人沈伯洋接受「遠見On Air」節目專訪，回應主持人關於幼托機構不當照護情況時表示：「兒虐的問題在台北市看起來是越來越嚴重，所以這就變得很麻煩，它現在應該是兒虐的不當事件、應該是六都居首。」",
+      "tone": "cyan"
     },
     {
       "slug": "taipei-polling-929-vote-misentry-rectified-facts",
@@ -181,7 +183,9 @@
       "image": {
         "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4425-1-1024x1024.jpg",
         "alt": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
-      }
+      },
+      "description": "2026年地方選舉落幕。網路流傳訊息指出，中選會網站顯示台北市中山區第929投票所「蔣萬安0票」，質疑中選會作票。經查，投開票所選務人員填寫「投開票報表」時誤植票數，台北市選委會已經通知中選會更正票數。",
+      "tone": "cyan"
     },
     {
       "slug": "changhua-fast-ballot-counting-incident",
@@ -193,7 +197,9 @@
       "image": {
         "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4426-1-1024x1024.jpg",
         "alt": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常"
-      }
+      },
+      "description": "本次選舉除了地方首長、民代，也包括里長全面改選。近期網傳影片指出，彰化投開票所的選務人員「開票超速」，並質疑計票速度是否能跟上。經查，影片拍攝的是里長開票作業，疑似因為該里只有一人參選，因此選務人員便宜行事，但其餘各項公職選舉的開票皆依規定正常進行。",
+      "tone": "cyan"
     },
     {
       "slug": "banqiao-1377-ballot-error-fixed-onsite",
@@ -205,7 +211,9 @@
       "image": {
         "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4427-1-1024x1024.jpg",
         "alt": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
-      }
+      },
+      "description": "近期網路流傳，板橋1377的投票所在進行開票作業時，選務人員沒有唱票、記名，廢票也不予計算。新北市選委會回應，有關亮票與唱名的情況在民眾反應當下已經立即更正，後續開票作業順利。",
+      "tone": "cyan"
     },
     {
       "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
