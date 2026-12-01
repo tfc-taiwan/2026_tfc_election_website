@@ -32,6 +32,10 @@ try {
     await page.goto(origin + '/reports', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: category, exact: true }).click();
     await page.waitForURL(url => url.searchParams.get('category') === category);
+    await page.waitForFunction(expected => {
+      const cards = [...document.querySelectorAll('.listing-grid .story-card')];
+      return cards.length >= expected.length && expected.every((href, index) => cards[index].getAttribute('href') === href);
+    }, pins.map(slug => `/reports/${slug}`));
     await page.evaluate(() => document.fonts.ready);
     assert.deepEqual(await page.locator('.listing-grid .story-card').evaluateAll(cards => cards.slice(0, 2).map(card => card.getAttribute('href'))), pins.map(slug => `/reports/${slug}`));
     assert.equal(await page.locator('.listing-grid .story-card').nth(0).locator('.verdict-label').count(), 0);
