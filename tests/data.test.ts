@@ -52,10 +52,10 @@ test('all listing references resolve to unique, matching report files and local 
 test('latest reports are ordered by source publication date and existing editorial content remains ready', () => {
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => item.slug), [
-    'child-abuse-statistics-misinterpretation',
     'taipei-polling-929-vote-misentry-rectified-facts',
     'changhua-fast-ballot-counting-incident',
     'banqiao-1377-ballot-error-fixed-onsite',
+    'child-abuse-statistics-misinterpretation',
     'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
     'wenshan-polling-station-vote-count-error-corrected',
     'taichung-nantun-election-vote-counting-irregularity-corrected',
