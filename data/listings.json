@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "網傳「台北第1744投票所，多劃給蔣萬安2票」，實為發現劃記錯誤後當場更正",
+      "description": "網路流傳台北第1744投票所影片，記票員將沈伯洋得票劃記成蔣萬安票數，部分民眾批評為作票、骯髒手段。經過查證，當時確實記票有誤，但已當場修正並順利完成開票。",
+      "date": "2026-12-02",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4428-5-1024x1024.jpg",
+        "alt": "網傳「多給蔣萬安2票」影片是選務人員劃記有誤，已當場修正票數"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "child-abuse-statistics-misinterpretation",
       "title": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解",
       "date": "2026-12-01",
@@ -1272,6 +1287,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
+          "title": "網傳「台北第1744投票所，多劃給蔣萬安2票」，實為發現劃記錯誤後當場更正"
+        },
         {
           "slug": "taipei-polling-929-vote-misentry-rectified-facts",
           "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
