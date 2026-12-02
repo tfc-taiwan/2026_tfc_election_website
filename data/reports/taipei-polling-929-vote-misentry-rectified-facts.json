@@ -124,6 +124,16 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "level": 4,
+          "content": [
+            {
+              "text": "中選會資訊與北市選委會收到「投開票報表」 內容一致；根據網友回報得票紀錄與開票報表，研判為選務人員誤植候選人得票數",
+              "bold": true
+            }
+          ]
+        },
+        {
           "type": "paragraph",
           "content": [
             {

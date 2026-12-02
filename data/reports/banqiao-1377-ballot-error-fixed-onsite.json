@@ -91,6 +91,16 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "level": 4,
+          "content": [
+            {
+              "text": "新北1377投開票所開票期間有瑕疵，但經反應後已經即時更正程序",
+              "bold": true
+            }
+          ]
+        },
+        {
           "type": "paragraph",
           "content": [
             {

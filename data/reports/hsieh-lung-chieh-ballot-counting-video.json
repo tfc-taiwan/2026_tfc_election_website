@@ -138,6 +138,16 @@
       ],
       "blocks": [
         {
+          "type": "heading",
+          "level": 4,
+          "content": [
+            {
+              "text": "開票標準流程是唱票員唱票後，記票員需要複唱一次，接著再劃記",
+              "bold": true
+            }
+          ]
+        },
+        {
           "type": "paragraph",
           "content": [
             {
@@ -180,7 +190,7 @@
         {
           "type": "image",
           "image": {
-            "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4429-4.png",
+            "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4429-4.jpg",
             "alt": "選舉開票時，唱票管理員先唱票，接著由記票管理員複唱，最後才劃記。"
           },
           "caption": "選舉開票時，唱票管理員先唱票，接著由記票管理員複唱，最後才劃記。"
