@@ -53,17 +53,17 @@ test('latest reports are ordered by source publication date and existing editori
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   assert.deepEqual(data.sections.reports.items.slice(0, 9).map(item => item.slug), [
     'election-irregularities-not-vote-rigging-vote-bundling',
+    'hsieh-lung-chieh-ballot-counting-video',
     'chiang-wan-an-two-extra-votes-counting-marking-error-corrected',
     'taipei-polling-929-vote-misentry-rectified-facts',
+    'changhua-fast-ballot-counting-incident',
+    'banqiao-1377-ballot-error-fixed-onsite',
+    'child-abuse-statistics-misinterpretation',
     'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
     'wenshan-polling-station-vote-count-error-corrected',
-    'taichung-nantun-election-vote-counting-irregularity-corrected',
-    'tucheng-election-dispute-not-ballot-theft',
-    'referendum-ballot-election-voting-procedure-fact-check',
-    'fuhe-school-voting-opened-on-time-facts',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 9).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-12-02', '2026-12-02', '2026-12-01', '2026-11-30', '2026-11-30', '2026-11-30', '2026-11-29', '2026-11-28', '2026-11-28',
+    '2026-12-02', '2026-12-02', '2026-12-02', '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01', '2026-11-30', '2026-11-30',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
@@ -149,7 +149,7 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 74);
+  assert.equal(data.stories.length, 78);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');

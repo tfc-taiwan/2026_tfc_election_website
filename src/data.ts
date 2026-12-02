@@ -109,9 +109,10 @@ export const contentBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('heading'), level: z.union([z.literal(3), z.literal(4)]), content: z.array(inline).min(1) }),
   z.object({ type: z.literal('list'), ordered: z.boolean(), items: z.array(z.array(inline).min(1)).min(1) }),
   z.object({ type: z.literal('image'), image, caption: text.optional() }),
+  z.object({ type: z.literal('note'), content: z.array(inline).min(1) }),
 ]);
 export type ContentBlock = z.infer<typeof contentBlockSchema>;
-const section = z.object({ id: slug, title: text, paragraphs: z.array(text).min(1), image: image.optional(), caption: text.optional(), blocks: z.array(contentBlockSchema).min(1).optional() });
+const section = z.object({ id: slug, title: z.string(), paragraphs: z.array(text).min(1), image: image.optional(), caption: text.optional(), blocks: z.array(contentBlockSchema).min(1).optional() });
 export const reportSchema = z.object({
   initiativeContent: initiativeContentSchema.optional(),
   version: z.literal(1), isMock: z.boolean(), slug,
