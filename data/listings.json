@@ -160,10 +160,25 @@
   },
   "stories": [
     {
+      "slug": "hsieh-lung-chieh-ballot-counting-video",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "網傳「謝龍介喊了10次、只畫5次」影片，是選務人員唱票後，記票員隨後複誦，不是作票",
+      "description": "網路流傳台南市第1224投開票所開票影片，指謝龍介的名字被喊了10次、記票僅畫5次，質疑作票。經查，聲音分屬唱票員與記票員，依規定記票員會在唱票員唱出候選人姓名後複誦一次，因此實際得票為5票。",
+      "date": "2026-12-02",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4429-1-1024x1024.jpg",
+        "alt": "網傳「謝龍介喊了10次、只畫5次」影片，是選務人員唱票後，記票員隨後複誦，不是作票"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
       "kind": "report",
       "category": "地方選舉",
-      "title": "網傳「台北第1744投票所，多劃給蔣萬安2票」，實為發現劃記錯誤後當場更正",
+      "title": "網傳「多給蔣萬安2票」影片是選務人員劃記有誤，已當場修正票數",
       "description": "網路流傳台北第1744投票所影片，記票員將沈伯洋得票劃記成蔣萬安票數，部分民眾批評為作票、骯髒手段。經過查證，當時確實記票有誤，但已當場修正並順利完成開票。",
       "date": "2026-12-02",
       "image": {
@@ -1288,8 +1303,12 @@
       ],
       "items": [
         {
+          "slug": "hsieh-lung-chieh-ballot-counting-video",
+          "title": "網傳「謝龍介喊了10次、只畫5次」影片，是選務人員唱票後，記票員隨後複誦，不是作票"
+        },
+        {
           "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
-          "title": "網傳「台北第1744投票所，多劃給蔣萬安2票」，實為發現劃記錯誤後當場更正"
+          "title": "網傳「多給蔣萬安2票」影片是選務人員劃記有誤，已當場修正票數"
         },
         {
           "slug": "taipei-polling-929-vote-misentry-rectified-facts",
