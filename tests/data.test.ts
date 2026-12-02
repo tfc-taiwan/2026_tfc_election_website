@@ -60,7 +60,6 @@ test('latest reports are ordered by source publication date and existing editori
     'child-abuse-statistics-misinterpretation',
     'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
     'wenshan-polling-station-vote-count-error-corrected',
-    'taichung-nantun-election-vote-counting-irregularity-corrected',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 8).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
     '2026-12-02', '2026-12-02', '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01', '2026-11-30', '2026-11-30',
