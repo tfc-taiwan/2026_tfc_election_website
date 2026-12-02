@@ -160,6 +160,20 @@
   },
   "stories": [
     {
+      "slug": "election-irregularities-not-vote-rigging-vote-bundling",
+      "title": "「整票」爭議背後：選務違規不等於作票，現場實務困境待解",
+      "date": "2026-12-02",
+      "kind": "analysis",
+      "tag": "謠言風向球",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/157158-9.jpg",
+        "alt": "「整票」爭議背後：選務違規不等於作票，現場實務困境待解"
+      },
+      "description": "2026年九合一選舉落幕，全台投開票所都有不少民眾自發性監票。在Threads、Facebook等網路社群傳出不少監票影片，看起來有一些投開票所的選務人員似乎先整票才唱票，網友質疑不符合開票流程，更質疑可能有暗中做票。 今年的選務傳言以「整票」為最大宗，根據查核中心觀察，目前蒐集到64則選務傳言中，高達37則與「整票」有關。例如民眾看見有選務人員手持一疊選票，也有民眾拍攝到檢票員整個上半身都埋進票匭疑似在整票等，都在社群引發熱烈討論。",
+      "tone": "cyan"
+    },
+    {
       "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
       "kind": "report",
       "category": "地方選舉",
@@ -1243,6 +1257,9 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "election-irregularities-not-vote-rigging-vote-bundling"
+        },
         {
           "slug": "chiang-wan-an-two-extra-votes-counting-marking-error-corrected",
           "title": "網傳「台北第1744投票所，多劃給蔣萬安2票」，實為發現劃記錯誤後當場更正"
