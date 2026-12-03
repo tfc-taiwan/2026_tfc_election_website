@@ -73,6 +73,7 @@ test('latest reports follow the requested editorial order and existing editorial
     '2026-11-29',
     '2026-11-28', '2026-11-28', '2026-11-28',
   ]);
+  const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
   assert.equal(reservoir.title, '水庫設光電，誰說要環評？藍綠攻防爭議釐清');
