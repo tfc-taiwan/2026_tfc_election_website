@@ -218,19 +218,19 @@
       "tone": "cyan"
     },
     {
-      "slug": "taipei-polling-929-vote-misentry-rectified-facts",
-      "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數",
+      "slug": "banqiao-1377-ballot-error-fixed-onsite",
+      "title": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正",
       "date": "2026-12-01",
       "kind": "report",
       "tag": "政治與政策",
       "category": "地方選舉",
       "image": {
-        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4425-1-1024x1024.jpg",
-        "alt": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4427-1-1024x1024.jpg",
+        "alt": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
       },
-      "description": "2026年地方選舉落幕。網路流傳訊息指出，中選會網站顯示台北市中山區第929投票所「蔣萬安0票」，質疑中選會作票。經查，投開票所選務人員填寫「投開票報表」時誤植票數，台北市選委會已經通知中選會更正票數。",
+      "description": "近期網路流傳，板橋1377的投票所在進行開票作業時，選務人員沒有唱票、記名，廢票也不予計算。新北市選委會回應，有關亮票與唱名的情況在民眾反應當下已經立即更正，後續開票作業順利。",
       "tone": "cyan",
-      "verdict": "錯誤"
+      "verdict": "事實釐清"
     },
     {
       "slug": "changhua-fast-ballot-counting-incident",
@@ -248,32 +248,17 @@
       "verdict": "事實釐清"
     },
     {
-      "slug": "banqiao-1377-ballot-error-fixed-onsite",
-      "title": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正",
+      "slug": "taipei-polling-929-vote-misentry-rectified-facts",
+      "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數",
       "date": "2026-12-01",
       "kind": "report",
       "tag": "政治與政策",
       "category": "地方選舉",
       "image": {
-        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4427-1-1024x1024.jpg",
-        "alt": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4425-1-1024x1024.jpg",
+        "alt": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
       },
-      "description": "近期網路流傳，板橋1377的投票所在進行開票作業時，選務人員沒有唱票、記名，廢票也不予計算。新北市選委會回應，有關亮票與唱名的情況在民眾反應當下已經立即更正，後續開票作業順利。",
-      "tone": "cyan",
-      "verdict": "事實釐清"
-    },
-    {
-      "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
-      "kind": "report",
-      "category": "地方選舉",
-      "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正",
-      "description": "九合一選舉落幕後，社群流傳台北信義區第808投開票所影片，內容顯示唱出3號沈伯洋1票，記票員卻劃記蔣萬安得1票，引發網友質疑作票。查證發現，當時確實劃記有誤，但當場就已發現並更正。",
-      "date": "2026-11-30",
-      "image": {
-        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4424-0-1024x1024.jpg",
-        "alt": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
-      },
-      "tag": "政治與政策",
+      "description": "2026年地方選舉落幕。網路流傳訊息指出，中選會網站顯示台北市中山區第929投票所「蔣萬安0票」，質疑中選會作票。經查，投開票所選務人員填寫「投開票報表」時誤植票數，台北市選委會已經通知中選會更正票數。",
       "tone": "cyan",
       "verdict": "錯誤"
     },
@@ -291,6 +276,21 @@
       "tag": "政治與政策",
       "tone": "cyan",
       "verdict": "事實釐清"
+    },
+    {
+      "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正",
+      "description": "九合一選舉落幕後，社群流傳台北信義區第808投開票所影片，內容顯示唱出3號沈伯洋1票，記票員卻劃記蔣萬安得1票，引發網友質疑作票。查證發現，當時確實劃記有誤，但當場就已發現並更正。",
+      "date": "2026-11-30",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4424-0-1024x1024.jpg",
+        "alt": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "錯誤"
     },
     {
       "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
@@ -337,21 +337,6 @@
       "tone": "cyan"
     },
     {
-      "slug": "fuhe-school-voting-opened-on-time-facts",
-      "kind": "report",
-      "category": "地方選舉",
-      "title": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭",
-      "description": "今日是九合一選舉投票日，Threads一早流傳，新北市福和國中7時55分仍大門緊閉，不讓民眾入內投票。經查證，校方總務主任誤會開放時間，投票所與區公所即時協調，7點55分後開放民眾入內。",
-      "date": "2026-11-28",
-      "image": {
-        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4417-1.jpg",
-        "alt": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭"
-      },
-      "tag": "政治與政策",
-      "tone": "cyan",
-      "verdict": "事實釐清"
-    },
-    {
       "slug": "pingtung-ligang-referendum-voting-guidance-rumor",
       "kind": "report",
       "category": "地方選舉",
@@ -361,6 +346,21 @@
       "image": {
         "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4418-1.jpg",
         "alt": "網傳「屏東里港選務人員教導民眾公投投同意」，但里港投開票所沒有相關通報"
+      },
+      "tag": "政治與政策",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
+      "slug": "fuhe-school-voting-opened-on-time-facts",
+      "kind": "report",
+      "category": "地方選舉",
+      "title": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭",
+      "description": "今日是九合一選舉投票日，Threads一早流傳，新北市福和國中7時55分仍大門緊閉，不讓民眾入內投票。經查證，校方總務主任誤會開放時間，投票所與區公所即時協調，7點55分後開放民眾入內。",
+      "date": "2026-11-28",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/11/4417-1.jpg",
+        "alt": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭"
       },
       "tag": "政治與政策",
       "tone": "cyan",
@@ -1329,28 +1329,28 @@
           "title": "網傳「多給蔣萬安2票」影片是選務人員劃記有誤，已當場修正票數"
         },
         {
-          "slug": "taipei-polling-929-vote-misentry-rectified-facts",
-          "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
-        },
-        {
-          "slug": "changhua-fast-ballot-counting-incident",
-          "title": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常"
+          "slug": "child-abuse-statistics-misinterpretation",
+          "title": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解"
         },
         {
           "slug": "banqiao-1377-ballot-error-fixed-onsite",
           "title": "板橋1377投開票所確有開票瑕疵，但民眾反映後已現場更正"
         },
         {
-          "slug": "child-abuse-statistics-misinterpretation",
-          "title": "哪個縣市兒虐最嚴重？單一數據難反映兒虐全貌，片面引用易誤解"
+          "slug": "changhua-fast-ballot-counting-incident",
+          "title": "彰化「開票超速」是選務人員在里長開票作業上便宜行事，該投票所其他公職開票皆正常"
         },
         {
-          "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
-          "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
+          "slug": "taipei-polling-929-vote-misentry-rectified-facts",
+          "title": "「蔣萬安得0票」 實為投開票所選務人員抄錄報表時誤植，北市選委會已通知中選會修正票數"
         },
         {
           "slug": "wenshan-polling-station-vote-count-error-corrected",
           "title": "網傳文山區投票所「蔣萬安多算100票」，民眾反映當下就已更正，並未登錄至中選會系統"
+        },
+        {
+          "slug": "taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected",
+          "title": "台北第808投票所發生沈伯洋得票劃給蔣萬安，但已及時發現並更正"
         },
         {
           "slug": "taichung-nantun-election-vote-counting-irregularity-corrected",
@@ -1365,12 +1365,12 @@
           "title": "【聚焦選務爭議】公投票要自己開口才有？ 公投票和選舉票應一次發給，選務人員無須主動問"
         },
         {
-          "slug": "fuhe-school-voting-opened-on-time-facts",
-          "title": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭"
-        },
-        {
           "slug": "pingtung-ligang-referendum-voting-guidance-rumor",
           "title": "網傳「屏東里港選務人員教導民眾公投投同意」，但里港投開票所沒有相關通報"
+        },
+        {
+          "slug": "fuhe-school-voting-opened-on-time-facts",
+          "title": "新北市福和國中大門關閉是因校方誤會開放投票時間點，經告知後如期開放民眾入內，未耽誤投票流程，也有公開讓民眾看票匭"
         },
         {
           "slug": "uv-light-invisible-ink-voting-rumor",
