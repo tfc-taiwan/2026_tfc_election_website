@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "puma-shen-chiang-wan-an-vote-counting-error-corrected",
+      "title": "網傳「唱票沈伯洋、記票蔣萬安」影片為選務瑕疵，已當場修正票數",
+      "date": "2026-12-03",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4431-0-1024x1024.jpg",
+        "alt": "網傳「唱票沈伯洋、記票蔣萬安」影片為選務瑕疵，已當場修正票數"
+      },
+      "description": "網路流傳台北第1669投票所影片，記票員將沈伯洋得票劃記成蔣萬安票數，部分民眾批評為故意灌票。經過查證，當時曾經發生記票錯誤，但已當場修正。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "ho-hsin-chun-cash-handout-campaign-promise",
       "title": "何欣純政見為「普發現金」，至於金額多少，她選前選後受訪均稱會視市府財政狀況而定",
       "date": "2026-12-03",
