@@ -52,7 +52,8 @@ test('all listing references resolve to unique, matching report files and local 
 // Editorial analyses share the public report index and retain their publication order.
 test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
-  assert.deepEqual(data.sections.reports.items.slice(0, 14).map(item => item.slug), [
+  assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => item.slug), [
+    'ho-hsin-chun-cash-handout-campaign-promise',
     'election-irregularities-not-vote-rigging-vote-bundling',
     'hsieh-lung-chieh-ballot-counting-video',
     'chiang-wan-an-two-extra-votes-counting-marking-error-corrected',
@@ -68,12 +69,22 @@ test('latest reports follow the requested editorial order and existing editorial
     'pingtung-ligang-referendum-voting-guidance-rumor',
     'fuhe-school-voting-opened-on-time-facts',
   ]);
-  assert.deepEqual(data.sections.reports.items.slice(0, 14).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-12-02', '2026-12-02', '2026-12-02',
-    '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01',
-    '2026-11-30', '2026-11-30', '2026-11-30',
+  assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+    '2026-12-03',
+    '2026-12-02',
+    '2026-12-02',
+    '2026-12-02',
+    '2026-12-01',
+    '2026-12-01',
+    '2026-12-01',
+    '2026-12-01',
+    '2026-11-30',
+    '2026-11-30',
+    '2026-11-30',
     '2026-11-29',
-    '2026-11-28', '2026-11-28', '2026-11-28',
+    '2026-11-28',
+    '2026-11-28',
+    '2026-11-28',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
