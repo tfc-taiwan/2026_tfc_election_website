@@ -53,6 +53,8 @@ test('all listing references resolve to unique, matching report files and local 
 test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => item.slug), [
+    'taipei-polling-276-missing-100-votes-rumor-debunked',
+    'post-election-free-laptop-scam',
     'puma-shen-chiang-wan-an-vote-counting-error-corrected',
     'ho-hsin-chun-cash-handout-campaign-promise',
     'election-irregularities-not-vote-rigging-vote-bundling',
@@ -66,10 +68,10 @@ test('latest reports follow the requested editorial order and existing editorial
     'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
     'taichung-nantun-election-vote-counting-irregularity-corrected',
     'tucheng-election-dispute-not-ballot-theft',
-    'referendum-ballot-election-voting-procedure-fact-check',
-    'pingtung-ligang-referendum-voting-guidance-rumor',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+    '2026-12-03',
+    '2026-12-03',
     '2026-12-03',
     '2026-12-03',
     '2026-12-02',
@@ -170,7 +172,7 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 80);
+  assert.equal(data.stories.length, 82);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
