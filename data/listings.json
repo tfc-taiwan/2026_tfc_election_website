@@ -160,6 +160,36 @@
   },
   "stories": [
     {
+      "slug": "chiang-ho-vote-tally-error-corrected",
+      "title": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果",
+      "date": "2026-12-04",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4436-1.jpg",
+        "alt": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果"
+      },
+      "description": "台中市長選舉開票時，記票管理員一時疏忽，將江啟臣兩票誤劃記到何欣純欄位，經民眾指正及主任管理員處理後補平差額，並未影響最終結果。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
+      "slug": "kaohsiung-referendum-vote-counting-controversy",
+      "title": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目",
+      "date": "2026-12-04",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4435-1.jpg",
+        "alt": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目"
+      },
+      "description": "高雄有選務人員於公投開票時將記票用紙放在桌上劃記，不符合選務規定；市長、市議員、里長等其他項目則依規定進行。",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
       "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑",
       "date": "2026-12-04",
@@ -1331,6 +1361,14 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "chiang-ho-vote-tally-error-corrected",
+          "title": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果"
+        },
+        {
+          "slug": "kaohsiung-referendum-vote-counting-controversy",
+          "title": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目"
+        },
         {
           "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
           "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑"
