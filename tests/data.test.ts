@@ -85,8 +85,6 @@ test('latest reports follow the requested editorial order and existing editorial
     '2026-11-30',
     '2026-11-30',
     '2026-11-29',
-    '2026-11-28',
-    '2026-11-28',
   ]);
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
   const reservoir = reportSchema.parse(JSON.parse(readFileSync(resolve(root, `data/reports/${reservoirSlug}.json`), 'utf8')));
