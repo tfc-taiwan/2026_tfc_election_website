@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "isMock": false,
+  "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
+  "seo": {
+    "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑｜2026 選舉工具箱",
+    "description": "有網傳貼文搭配照片指出，台北市信義區廣居里第775投票所的計票紙張數有誤，沈伯洋和蔣萬安張數都是4張，但沈的計票張數只寫3張，整整少了100票，質疑有人從中作票。經確認現場選票報吿單，發出票數和有效、無效票加總相符，沒有網傳「少票」的問題，且當天現場監票民眾也沒有質疑。",
+    "image": {
+      "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4434-7.jpg",
+      "alt": "網傳第775投票所沈伯洋計票條少算一張",
+      "width": 1024,
+      "height": 1024,
+      "type": "image/jpeg"
+    },
+    "noindex": false,
+    "authorType": "Person"
+  },
+  "kind": "report",
+  "category": "地方選舉",
+  "title": "網傳「台北第775投票所沈伯洋計票條少算一張，有人從中作票」？",
+  "finding": "核對紙本和中選會的報告單，總領票數和候選人票數均無誤，且現場也無民眾反映問題",
+  "verdict": "事實釐清",
+  "tags": [
+    "地方選舉",
+    "政治與政策"
+  ],
+  "published": "2026-12-04",
+  "updated": "2026-12-04",
+  "reportId": "4434",
+  "reporter": "蔡雯如",
+  "editor": "陳偉婷",
+  "image": {
+    "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4434-7.jpg",
+    "alt": "網傳第775投票所沈伯洋計票條少算一張"
+  },
+  "summaryPoints": [
+    "有網傳貼文搭配照片指出，台北市信義區廣居里第775投票所的計票紙張數有誤，沈伯洋和蔣萬安張數都是4張，但沈的計票張數只寫3張，整整少了100票，質疑有人從中作票。經確認現場選票報吿單，發出票數和有效、無效票加總相符，沒有網傳「少票」的問題，且當天現場監票民眾也沒有質疑。",
+    "檢視信義區公所提供的紙本報告表和中選會系統的報告表，兩者的票數都相同，沈伯洋、蔣萬安、唐新民票數相加，有效票數636張，加上無效票4張，也與實際發出640張相符，並沒有網傳「沈伯洋少100張」的狀況。"
+  ],
+  "summaryClose": "網傳影像指涉的投開票所，發出的票數與有效、無效票相加相符，至於照片為什麼呈現張數落差，目前尚難驗證。",
+  "presentation": {
+    "showReportMetadata": true,
+    "showSummary": true,
+    "showContentsNavigation": true,
+    "showCoverImage": true,
+    "showFinding": true
+  },
+  "background": {
+    "id": "background",
+    "title": "背景",
+    "paragraphs": [
+      "2026選舉落幕，有網友在Threads和Facebook張貼台北市信義區廣居里第775投票所的計票紙照片，質疑沈伯洋的計票紙張數比蔣萬安少一張，選票少了100張。"
+    ]
+  },
+  "checkSections": [
+    {
+      "id": "check-1",
+      "title": "查核",
+      "paragraphs": [
+        "查核點：該投票所是否有計票錯誤？",
+        "核對中選會報告表數據未出現異狀",
+        "查核記者檢視中選會系統資料，其中沈伯洋和蔣萬安票數分別是288票和346票，與網傳照片結果一致。另對照區公所提供的紙本報告表，與中選會系統報告表的所有數字都相同。當天該投票所發出640張票，有效票636張、無效票4張，合計640張。",
+        "主任監察員表示，每一張計票條是100票，每次喊停都有仔細檢查，當天也沒有監票民眾反映問題。選務人員也表示計票過程公開透明，票數均吻合。",
+        "AI檢測初步未發現網傳照片有生成或竄改跡象，查核記者使用FotoForensics檢測，也查無變造痕跡。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "台灣事實查核中心原始查核報告",
+      "note": "原始報告編號4434。",
+      "href": "https://tfc-taiwan.org.tw/fact-check-reports/shen-po-yang-taipei-polling-station-vote-count-fact-check/"
+    }
+  ],
+  "relatedSlugs": []
+}
