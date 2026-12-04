@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
+      "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑",
+      "date": "2026-12-04",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4434-7.jpg",
+        "alt": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑"
+      },
+      "description": "有網傳貼文搭配照片指出，台北市信義區廣居里第775投票所的計票紙張數有誤，沈伯洋和蔣萬安張數都是4張，但沈的計票張數只寫3張，整整少了100票，質疑有人從中作票。經確認現場選票報吿單，發出票數和有效、無效票加總相符，沒有網傳「少票」的問題，且當天現場監票民眾也沒有質疑。",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "taipei-polling-276-missing-100-votes-rumor-debunked",
       "title": "網傳「第276號投開票所沈伯洋少100票」，實為記票紙頁碼認知落差",
       "date": "2026-12-03",
