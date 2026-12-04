@@ -160,6 +160,36 @@
   },
   "stories": [
     {
+      "slug": "taipei-polling-276-missing-100-votes-rumor-debunked",
+      "title": "網傳「第276號投開票所沈伯洋少100票」，實為記票紙頁碼認知落差",
+      "date": "2026-12-03",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4433-0-1024x1024.jpg",
+        "alt": "網傳「第276號投開票所沈伯洋少100票」，實為記票紙頁碼認知落差"
+      },
+      "description": "2026九合一大選後，網路流傳多部影片，指稱台北市士林區第276號投開票所，少開沈伯洋100票，有些傳言質疑作票。經查證，此傳言源於選務人員與民眾對於記票紙頁碼編碼方式認知不同，但認知落差並未影響開票結果，最終票數計算也沒有少100票。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
+      "slug": "post-election-free-laptop-scam",
+      "title": "近期社群出現大量「選後送筆電」的詐騙文章",
+      "date": "2026-12-03",
+      "kind": "report",
+      "tag": "科技資安",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4432-0-1024x1024.jpg",
+        "alt": "近期社群出現大量「選後送筆電」的詐騙文章"
+      },
+      "description": "選舉結束後，近期網路出現大量「選後送筆電」的貼文，宣稱如果想要索取，可以加入LINE聯繫，並透過店到店寄送。小心有詐！對方可能傳仿冒的「店到店網址」，除了會宣稱訂單遭到鎖定外，還會要求民眾使用網銀轉帳進行「實名認證」，導致民眾的款項被轉出。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "puma-shen-chiang-wan-an-vote-counting-error-corrected",
       "title": "網傳「唱票沈伯洋、記票蔣萬安」影片為選務瑕疵，已當場修正票數",
       "date": "2026-12-03",
@@ -1346,6 +1376,14 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "taipei-polling-276-missing-100-votes-rumor-debunked",
+          "title": "網傳「第276號投開票所沈伯洋少100票」，實為記票紙頁碼認知落差"
+        },
+        {
+          "slug": "post-election-free-laptop-scam",
+          "title": "近期社群出現大量「選後送筆電」的詐騙文章"
+        },
         {
           "slug": "puma-shen-chiang-wan-an-vote-counting-error-corrected",
           "title": "網傳「唱票沈伯洋、記票蔣萬安」影片為選務瑕疵，已當場修正票數"
