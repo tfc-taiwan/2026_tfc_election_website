@@ -160,6 +160,36 @@
   },
   "stories": [
     {
+      "slug": "chiang-ho-vote-tally-error-corrected",
+      "title": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果",
+      "date": "2026-12-04",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4436-1.jpg",
+        "alt": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果"
+      },
+      "description": "台中市長選舉結果備受關注，近期網傳一段開票影片，指出唱票者喊出「江啟臣一票」時，記票者卻劃記在何欣純的欄位中，質疑是重大違規、公然作票。台中市選委會指出，這是記票管理員一時疏忽導致，已在現場被民眾指正，主任管理員當下也介入處理，並未影響到最終結果。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
+      "slug": "kaohsiung-referendum-vote-counting-controversy",
+      "title": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目",
+      "date": "2026-12-04",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4435-1.jpg",
+        "alt": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目"
+      },
+      "description": "近期網路流傳一張高雄投票所的開票照片，兩位選務人員將記票用紙放在桌上，並手拿著簽字筆劃記，疑似是在桌上執行開票作業。高雄市選委會表示，當時是開公投票，選務人員便宜行事所致，事後已經加強教育訓練，並強調公投以外項目的開票，皆遵守選務規定進行。",
+      "tone": "cyan",
+      "verdict": "事實釐清"
+    },
+    {
       "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
       "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑",
       "date": "2026-12-04",
@@ -1391,6 +1421,18 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "chiang-ho-vote-tally-error-corrected",
+          "title": "網傳「嘴喊江啓臣、卻記給何欣純」影片是選務瑕疵，經現場民眾指正隨即修正，並未影響選舉結果"
+        },
+        {
+          "slug": "kaohsiung-referendum-vote-counting-controversy",
+          "title": "高雄有選務人員開公投票時便宜行事，直接將記票用紙放在桌上劃記，但並未影響市長、市議員等開票項目"
+        },
+        {
+          "slug": "shen-po-yang-taipei-polling-station-vote-count-fact-check",
+          "title": "網傳「台北第775投票所沈伯洋計票條少算一張」，核對選票和中選會的報告單，票數沒有落差，且當天現場民眾監票也無質疑"
+        },
         {
           "slug": "taipei-polling-276-missing-100-votes-rumor-debunked",
           "title": "網傳「第276號投開票所沈伯洋少100票」，實為記票紙頁碼認知落差"
