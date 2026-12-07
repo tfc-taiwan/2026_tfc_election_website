@@ -12,7 +12,7 @@ const shareImage = image.extend({
   type: z.enum(['image/png', 'image/jpeg', 'image/webp']),
 });
 const pageSeo = z.object({ title: text, description: text, image: shareImage, noindex: z.boolean().default(false) });
-const status = z.enum(['錯誤', '部分錯誤', '事實釐清', '正確']);
+const status = z.enum(["錯誤", "部分錯誤", "事實釐清", "正確", "與所查資料相符", "部分資料相符，但尚待更多證據驗證", "資料雖符合，但僅提供部分資訊，無法瞭解全貌", "部分與所查資料不符", "資料符合，但推論過於簡化", "資料符合，但僅提供部分資訊，無法瞭解全貌"]);
 const category = z.enum(['地方選舉', '深偽倡議', '公投議題', '辯論會查核', '選舉工具箱']);
 function validateArticleFields(value: { kind: string; category?: string; verdict?: string }, ctx: z.RefinementCtx) {
   if (value.kind === 'report' && !value.category) ctx.addIssue({ code: 'custom', path: ['category'], message: '查核報告須填主題；非查核文章可留白' });
@@ -41,7 +41,7 @@ const story = z.object({
   slug, kind: z.enum(['report', 'analysis', 'guide']), category: category.optional(), title: text,
   description: text, date: date.nullable(), image: image.nullable(), tag: text, tone, verdict: status.optional(),
 }).superRefine(validateArticleFields);
-const editorialLink = z.string().refine(value => /^https:\/\//.test(value) || /^\/reports\/[a-z0-9-]+$/.test(value), 'Use HTTPS or a local article URL');
+const editorialLink = z.string().refine(value => /^https:\/\//.test(value) || /^\/reports(?:\/[a-z0-9-]+)?(?:\?category=[^&#]+)?$/.test(value), 'Use HTTPS or a local report/category URL');
 const info = z.object({ id: slug, title: text, description: text, content: z.array(text).min(1), href: editorialLink.optional() });
 
 const initiativeContentSchema = z.object({
@@ -50,12 +50,13 @@ const initiativeContentSchema = z.object({
     groups: z.array(z.object({ title: text, items: z.array(text).min(1) })).length(2),
     cases: z.array(z.object({ country: text, date: text, text })).min(1),
     fullTextUrl: editorialLink.optional(),
+    principlesNote: text.optional(),
   });
 export const listingsSchema = z.object({
   version: z.literal(1), isMock: z.boolean(),
   seo: z.object({
     siteUrl: z.url().nullable(), language: text, locale: text,
-    home: pageSeo, reports: pageSeo,
+    home: pageSeo, reports: pageSeo, reportCategoryImages: z.partialRecord(category, shareImage).optional(),
   }),
   site: z.object({ name: text, englishName: text, title: text, notice: text, footer: text, donationUrl: z.url().startsWith('https://').default('https://tfc-taiwan.oen.tw/'), socialLinks: z.array(socialLink).min(1) }),
   navigation: z.array(z.object({ label: text, href: z.string().regex(/^\/(?:#[-a-z]+|reports)?$/), children: z.array(z.object({ label: text, href: z.string().regex(/^\/(?:#[-a-z]+|reports)?$/) })).optional() })),
@@ -64,7 +65,7 @@ export const listingsSchema = z.object({
   stories: z.array(story).min(1),
   sections: z.object({
     initiative: z.object({ title: text, description: text, content: initiativeContentSchema.optional(), featuredSlug: slug.optional() }).optional(),
-    reports: z.object({ title: text, categories: z.array(category).min(1), items: z.array(z.object({ slug, title: text.optional() })) }),
+    reports: z.object({ title: text, categories: z.array(category).min(1), items: z.array(z.object({ slug, title: text.optional() })), pinnedSlugs: z.array(slug).optional() }),
     analyses: z.object({ title: text, description: text, slugs: z.array(slug) }),
     shorts: z.object({ title: text, description: text, items: z.array(z.object({ title: text, url: youtubeUrl })).min(1) }).optional(),
     infographics: z.object({ pendingItems: z.array(z.object({ slug, title: text, count: z.number().int().positive() })).optional(), title: text, description: text, slugs: z.array(slug), items: z.array(z.object({ slug, title: text, description: text.optional(), cards: z.array(z.object({ image, caption: text })).min(1) })).optional() }).optional(),
@@ -76,6 +77,11 @@ export const listingsSchema = z.object({
   }),
 }).superRefine((value, ctx) => {
   const reportSlugs = value.sections.reports.items.map(item => item.slug);
+  const pinned = value.sections.reports.pinnedSlugs ?? [];
+  if (new Set(pinned).size !== pinned.length || pinned.some(slug => {
+    const story = value.stories.find(story => story.slug === slug);
+    return !story?.category || !value.sections.reports.categories.includes(story.category);
+  })) ctx.addIssue({ code: 'custom', path: ['sections', 'reports', 'pinnedSlugs'], message: '置頂文章不可重複，且必須屬於有效的報告列表分類' });
   if (new Set(reportSlugs).size !== reportSlugs.length) {
     ctx.addIssue({ code: 'custom', path: ['sections', 'reports', 'items'], message: '首頁查核報告不可重複' });
   }
@@ -103,19 +109,26 @@ export const contentBlockSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('heading'), level: z.union([z.literal(3), z.literal(4)]), content: z.array(inline).min(1) }),
   z.object({ type: z.literal('list'), ordered: z.boolean(), items: z.array(z.array(inline).min(1)).min(1) }),
   z.object({ type: z.literal('image'), image, caption: text.optional() }),
+  z.object({ type: z.literal('note'), content: z.array(inline).min(1) }),
 ]);
 export type ContentBlock = z.infer<typeof contentBlockSchema>;
-const section = z.object({ id: slug, title: text, paragraphs: z.array(text).min(1), image: image.optional(), caption: text.optional(), blocks: z.array(contentBlockSchema).min(1).optional() });
+const section = z.object({ id: slug, title: z.string(), paragraphs: z.array(text).min(1), image: image.optional(), caption: text.optional(), blocks: z.array(contentBlockSchema).min(1).optional() });
 export const reportSchema = z.object({
   initiativeContent: initiativeContentSchema.optional(),
   version: z.literal(1), isMock: z.boolean(), slug,
   seo: pageSeo.extend({ authorType: z.enum(['Person', 'Organization']) }),
   kind: z.enum(['report', 'analysis', 'guide']), category: category.optional(), title: text, finding: text,
-  verdict: status.optional(), tags: z.array(text),
+  verdict: status.optional(), verdictGuideSlug: slug.optional(), tags: z.array(text),
   published: date.nullable(), updated: date.nullable(), reportId: text, reporter: text, editor: text,
-  image: image.nullable(), imageCaption: text, summaryPoints: z.array(text).min(1), summaryClose: z.string(), summaryBlocks: z.array(contentBlockSchema).min(1).optional(),
+  image: image.nullable(), imageCaption: text, summaryPoints: z.array(text).min(1), summaryClose: z.string(), summaryBlocks: z.array(contentBlockSchema).min(1).optional(), introParagraphs: z.array(text).optional(), introBlocks: z.array(contentBlockSchema).optional(),
+  presentation: z.object({ showReportMetadata: z.boolean().optional(), showSummary: z.boolean().optional(), showFinding: z.boolean().optional(), showContentsNavigation: z.boolean().optional(), showCoverImage: z.boolean().optional() }).optional(),
   background: section, checkSections: z.array(section).min(1),
+  bodySections: z.array(section).min(1).optional(),
   supplementarySections: z.array(section).optional(),
+  organizationGroups: z.array(z.object({
+    id: slug, title: text, description: text.optional(),
+    organizations: z.array(z.object({ name: text, logo: image, logoLayout: z.enum(['standard', 'wide']).optional() })).min(1),
+  })).optional(),
   sources: z.array(z.object({ label: text, note: text, href: z.url().refine(value => value.startsWith('https://')).optional() })), relatedSlugs: z.array(slug),
 }).superRefine(validateArticleFields);
 
@@ -154,6 +167,37 @@ export function daysUntil(electionDate: string, now = new Date()): number {
 
 export function searchStories(stories: Story[], query: string, categoryFilter = '全部'): Story[] {
   const terms = query.trim().normalize('NFKC').toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return stories.filter(story => (categoryFilter === '全部' || story.category === categoryFilter) &&
+  return stories.filter(story => (categoryFilter === '全部' || story.category === categoryFilter ||
+      (categoryFilter === '地方選舉' && story.category === '公投議題')) &&
     terms.every(term => `${story.title} ${story.description} ${story.tag} ${story.category ?? ''}`.normalize('NFKC').toLocaleLowerCase().includes(term)));
+}
+
+/** The homepage and local-election listing share the same publication-date order. */
+export function homepageReportStories(data: Listings): Story[] {
+  const ranks = new Map(data.sections.reports.items.map((item, index) => [item.slug, index]));
+  return data.sections.reports.items.flatMap(item => {
+    const story = data.stories.find(value => value.slug === item.slug);
+    return story ? [{ ...story, title: item.title ?? story.title }] : [];
+  }).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') ||
+    (ranks.get(a.slug) ?? Number.MAX_SAFE_INTEGER) - (ranks.get(b.slug) ?? Number.MAX_SAFE_INTEGER));
+}
+
+/** Editorial pins appear only in their category; search still filters every result. */
+export function listingStories(data: Listings, query = '', categoryFilter = '全部'): Story[] {
+  const pinned = (data.sections.reports.pinnedSlugs ?? []).filter(slug =>
+    data.stories.some(story => story.slug === slug && story.category === categoryFilter));
+  const pinnedRanks = new Map(pinned.map((slug, index) => [slug, index]));
+  const homeRanks = new Map(data.sections.reports.items.map((item, index) => [item.slug, index]));
+  const homeTitles = new Map(data.sections.reports.items.filter(item => item.title).map(item => [item.slug, item.title!]));
+  const candidates = data.stories.filter(story => query.trim() || story.kind === 'report' || ['議題觀察室', '謠言風向球'].includes(story.tag) || pinnedRanks.has(story.slug));
+  return searchStories(candidates.map(story => homeTitles.has(story.slug) ? { ...story, title: homeTitles.get(story.slug)! } : story), query, categoryFilter).sort((a, b) => {
+    const aPinned = pinnedRanks.get(a.slug), bPinned = pinnedRanks.get(b.slug);
+    if (aPinned !== undefined || bPinned !== undefined) {
+      if (aPinned === undefined) return 1;
+      if (bPinned === undefined) return -1;
+      return aPinned - bPinned;
+    }
+    return (b.date ?? '').localeCompare(a.date ?? '') ||
+      (homeRanks.get(a.slug) ?? Number.MAX_SAFE_INTEGER) - (homeRanks.get(b.slug) ?? Number.MAX_SAFE_INTEGER);
+  });
 }

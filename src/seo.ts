@@ -41,13 +41,14 @@ export function buildSeo(data: Listings, location: string, report: Report | null
   const isArticle = path.startsWith('/reports/');
   const infographic = resolveInfographic(data, path);
   const isQuery = isListing && (url.searchParams.has('q') || url.searchParams.has('category'));
+  const categoryImage = url.searchParams.get('category') === '辯論會查核' ? data.seo.reportCategoryImages?.['辯論會查核'] : undefined;
   const missing = status === 'not-found' || (!['/', '/reports'].includes(path) && !isArticle && !infographic);
   const page = infographic ? {
     title: `${infographic.group.title}｜圖卡 ${infographic.number}/${infographic.group.cards.length}｜${data.site.name}`,
     description: `${infographic.card.caption}。${infographic.story?.description ?? infographic.group.description ?? infographic.group.title}`,
     image: { src: `/images/og/cards/${infographic.group.slug}-${infographic.number}.png`, alt: infographic.card.image.alt, width: 1200, height: 630, type: 'image/png' },
     noindex: data.seo.home.noindex || !infographic.story,
-  } : report?.seo ?? (isListing ? data.seo.reports : data.seo.home);
+  } : report?.seo ?? (isListing ? (categoryImage ? { ...data.seo.reports, image: categoryImage } : data.seo.reports) : data.seo.home);
   const title = missing ? `找不到頁面｜${data.site.name}` : status === 'error' ? `資料暫時無法載入｜${data.site.name}` : isQuery ? `搜尋與篩選結果｜${data.site.name}` : status === 'loading' ? `載入內容中｜${data.site.name}` : page.title;
   const description = missing ? '找不到這個頁面，請回到首頁或查核報告列表。' : status === 'error' ? '資料暫時無法載入，請稍後重試。' : page.description;
   const ready = status === 'ready' && !missing && (!isArticle || !!report);
@@ -82,9 +83,10 @@ export function buildSeo(data: Listings, location: string, report: Report | null
     graph.push({ '@type': 'Organization', ...publisher, name: data.site.name, alternateName: data.site.englishName, url: siteRoot });
     graph.push({ '@type': 'WebSite', ...website, name: data.site.title, url: siteRoot, inLanguage: data.seo.language, publisher });
     graph.push({ '@type': isListing ? 'CollectionPage' : 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: title, description, inLanguage: data.seo.language, isPartOf: website, ...(infographic ? { primaryImageOfPage: { '@id': `${canonical}#image` } } : {}) });
+    const listingCategory = (report?.kind !== 'report' || report?.verdictGuideSlug) && report?.category && data.sections.reports.categories.includes(report.category) ? report.category : null;
     if (isListing || report || infographic) {
       const items = [{ '@type': 'ListItem', position: 1, name: '首頁', item: siteRoot },
-        { '@type': 'ListItem', position: 2, name: infographic ? '圖卡懶人包' : report?.kind === 'analysis' ? '資訊操弄解析' : report?.kind === 'guide' ? '查核學堂' : '查核報告', item: infographic ? `${siteRoot}#infographics` : report?.kind === 'analysis' ? `${siteRoot}#analysis` : report?.kind === 'guide' ? `${siteRoot}#learning` : `${siteRootFor(data, context)}/reports` }];
+        { '@type': 'ListItem', position: 2, name: listingCategory ?? (infographic ? '圖卡懶人包' : report?.kind === 'analysis' ? '資訊操弄解析' : report?.kind === 'guide' ? '查核學堂' : '查核報告'), item: listingCategory ? `${siteRootFor(data, context)}/reports?category=${encodeURIComponent(listingCategory)}` : infographic ? `${siteRoot}#infographics` : report?.kind === 'analysis' ? `${siteRoot}#analysis` : report?.kind === 'guide' ? `${siteRoot}#learning` : `${siteRootFor(data, context)}/reports` }];
       if (report) items.push({ '@type': 'ListItem', position: 3, name: report.title, item: canonical });
       if (infographic) items.push({ '@type': 'ListItem', position: 3, name: `${infographic.group.title} 圖卡 ${infographic.number}`, item: canonical });
       graph.push({ '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumbs`, itemListElement: items });

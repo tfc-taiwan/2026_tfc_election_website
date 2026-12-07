@@ -41,8 +41,46 @@ test('built static pages contain body content and unique head metadata', async (
     assert.ok(html.includes('type="application/ld+json"'));
     assert.ok(!html.includes('<!--app-html-->'));
     assert.match(html, /<h1[^>]*>[\s\S]+?<\/h1>/);
+    const story = source.stories.find(story => `reports/${story.slug}/index.html` === path);
+    const sourceArticle = story ? JSON.parse(await readFile(`data/reports/${story.slug}.json`, 'utf8')) : null;
+    if (story?.kind === 'report') {
+      assert.ok(!html.includes('id="sources"'), path);
+      assert.ok(!html.includes('href="#sources"'), path);
+      assert.ok(!html.includes('資料來源與說明'), path);
+      const summary = html.match(/<section class="article-summary"[\s\S]*?<\/section>/)?.[0];
+      if (sourceArticle.bodySections) {
+        if (sourceArticle.summaryBlocks?.length && sourceArticle.presentation?.showSummary !== false) assert.ok(summary, path);
+        else assert.ok(!summary, path);
+        assert.ok(html.includes('class="article-section source-body"'), path);
+        assert.deepEqual([...html.matchAll(/<section class="guide-section"[^>]*><h2>([^<]+)<\/h2>/g)].map(match => match[1]), sourceArticle.bodySections.map(section => section.title));
+      } else assert.ok(summary, path);
+      for (const paragraph of (summary ?? '').matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+        const text = paragraph[1].replace(/<[^>]*>/g, '');
+        assert.equal(text, text.trim(), `Extra blank lines around summary text: ${path}`);
+      }
+    }
     if (path === 'index.html') {
-      assert.match(html, /class="pledge-description pledge-description-embedded"[\s\S]*?<p>[\s\S]*?<\/p>[\s\S]*?<p>[\s\S]*?<\/p>/);
+      const latestSection = html.slice(html.indexOf('id="latest"'), html.indexOf('id="debate"'));
+      assert.ok(latestSection.includes('查看全部查核報告'));
+      assert.ok(latestSection.includes('href="/reports?category=%E5%9C%B0%E6%96%B9%E9%81%B8%E8%88%89"'));
+      const debateSection = html.slice(html.indexOf('id="debate"'), html.indexOf('</section>', html.indexOf('id="debate"')));
+      assert.ok(debateSection.includes('<h2 id="debate-title">辯論會查核</h2>'));
+      assert.ok(debateSection.includes('2026台北市長首場辯論會查核總說明'));
+      assert.ok(debateSection.includes('2026台北市長首場辯論會查核結果說明'));
+      assert.ok(debateSection.includes('經市府採檢，成淵高中'));
+      assert.ok(html.indexOf('id="latest"') < html.indexOf('id="debate"'));
+      assert.ok(html.indexOf('id="debate"') < html.indexOf('id="initiative"'));
+      assert.ok(debateSection.includes('查看全部辯論會查核'));
+      const activitiesSection = html.slice(html.indexOf('id="activities"'));
+      assert.ok(activitiesSection.includes('【首都之爭】台北市長辯論會查核'));
+      assert.ok(activitiesSection.includes('href="/reports?category=%E8%BE%AF%E8%AB%96%E6%9C%83%E6%9F%A5%E6%A0%B8"'));
+      assert.ok(activitiesSection.includes('點我看更多'));
+      assert.ok(!activitiesSection.includes('追蹤社群'));
+      const intro = html.match(/class="pledge-description pledge-description-embedded">([\s\S]*?)<\/div>/)?.[1];
+      assert.ok(intro && !intro.includes('本公約並非要求各界停止使用 AI'));
+      const note = html.match(/<p class="pledge-principles-note">([\s\S]*?)<\/p>/)?.[1];
+      assert.equal(note, source.sections.initiative.content.principlesNote);
+      assert.ok(html.indexOf('pledge-principles-note') > html.indexOf('要立即移除、要同等醒目更正'));
       assert.ok(html.includes('href="/reports/reject-deepfake-election-disinformation-self-regulation-charter"'));
       assert.ok(html.includes('閱讀完整內容'));
       assert.ok(!html.includes('上一則案例'));
@@ -54,17 +92,30 @@ test('built static pages contain body content and unique head metadata', async (
       assert.match(html, /展開全部案例（(?:<!-- -->)?13/);
       assert.ok(!html.includes('cdn.tailwindcss.com'));
     } else if (path === 'reports/reject-deepfake-election-disinformation-self-regulation-charter/index.html') {
+      const articleMarkup = html.slice(html.indexOf('<article class="report-page">'), html.indexOf('</article>'));
+      for (const label of ['報告編號：', '查核記者：', '責任編輯：', '重點摘要', '倡議響應組織', '有線電視衛星公會自律委員會', 'Taiwan +']) assert.ok(!articleMarkup.includes(label), label);
+      assert.ok(articleMarkup.includes('發佈：'));
+      assert.ok(articleMarkup.includes('2026-10-21'));
       assert.ok(html.includes('自律公約內容'));
       assert.ok(!html.includes('常見問答'));
       assert.ok(!html.includes('補充資料'));
       assert.ok(!html.includes('這項倡議在做什麼'));
       assert.ok(!html.includes('對外時程是什麼'));
       assert.ok(html.includes('資料來源與說明'));
+      const organizations = JSON.parse(await readFile('data/reports/reject-deepfake-election-disinformation-self-regulation-charter.json', 'utf8')).organizationGroups;
+      assert.deepEqual(organizations.map(group => group.organizations.length), [3, 9]);
+      const founders = html.indexOf('id="co-initiating-organizations"');
+      const supporters = html.indexOf('id="supporting-organizations"');
+      assert.ok(founders > 0 && supporters > founders && html.indexOf('id="sources"') > supporters);
+      for (const group of organizations) for (const organization of group.organizations) {
+        assert.ok(html.includes(organization.name));
+        assert.ok(html.includes(`src="${organization.logo.src}"`));
+      }
     } else if (path === 'reports/taiwan-2026-election-voting-notice-ballots-guide/index.html') {
       assert.ok(html.includes('guide-body'));
       assert.ok(!html.includes('id="verification"'));
       assert.ok(html.includes('<strong>寄送時間：</strong>'));
-    } else if (source.stories.find(story => `reports/${story.slug}/index.html` === path)?.kind === 'guide') { assert.ok(html.includes('guide-body')); } else if (path !== 'index.html' && path !== 'reports/index.html') assert.match(html, /<article class="report-page">[\s\S]+?id="verification"/);
+    } else if (sourceArticle?.bodySections) { assert.ok(html.includes('source-body')); } else if (source.stories.find(story => `reports/${story.slug}/index.html` === path)?.kind === 'guide') { assert.ok(html.includes('guide-body')); } else if (path !== 'index.html' && path !== 'reports/index.html') assert.match(html, /<article class="report-page">[\s\S]+?id="verification"/);
   }
 });
 
@@ -155,8 +206,11 @@ test('publishing configuration indexes real content only, including sitemap and 
   const html = await (await fetch(base + '/reports/fake-infographic-26-chinese-spouses-running-for-chief')).text();
   assert.ok(html.includes('content="index, follow, max-image-preview:large"'));
   const xml = await (await fetch(base + '/sitemap.xml')).text();
-  assert.equal((xml.match(/<loc>/g) || []).length, 18);
-  assert.ok(xml.includes('/infographics/china-xiamen-bridge-does-not-reach-kinmen/1'));
+  const publishedInfographicCards = (source.sections.infographics?.items ?? [])
+    .filter(group => source.stories.some(story => story.slug === group.slug))
+    .reduce((count, group) => count + group.cards.length, 0);
+  assert.equal((xml.match(/<loc>/g) || []).length, source.stories.length + 1 + publishedInfographicCards);
+  assert.ok(!xml.includes('/infographics/china-xiamen-bridge-does-not-reach-kinmen/1'));
   assert.ok(xml.includes('https://election.example.org/reports/fake-infographic-26-chinese-spouses-running-for-chief'));
   assert.ok(!xml.includes('/reports/deepfake-pledge</loc>'));
   assert.ok((await (await fetch(base + '/robots.txt')).text()).includes('Sitemap: https://election.example.org/sitemap.xml'));
