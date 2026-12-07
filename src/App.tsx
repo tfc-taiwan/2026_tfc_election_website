@@ -1,7 +1,7 @@
 import { reportAliases } from './report-aliases';
 import React, { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom';
-import { DataError, daysUntil, getListings, getReport, searchStories, youtubeVideoId, type ContentBlock, type Info, type Listings, type Report, type Story } from './data';
+import { DataError, daysUntil, getListings, getReport, listingStories, homepageReportStories, youtubeVideoId, type ContentBlock, type Info, type Listings, type Report, type Story } from './data';
 import { buildSeo, siteRootFor, syncSeoHead, type PageStatus } from './seo';
 import { publicPath } from './paths';
 import { infographicPath, resolveInfographic } from './infographics';
@@ -285,7 +285,7 @@ function InfographicGallery({ data, heading }: { data: Listings; heading: ReactN
           <span className="infographic-count"><Icon name="copy" size={13} /> {item.cards.length}</span>
           <span className="infographic-hover" aria-hidden="true"><span>點擊查看大圖</span></span>
         </button>
-        <span className="infographic-copy"><small>{story?.tag ?? '圖卡懶人包'}</small><strong>{item.title}</strong>{story && <Link to={`/reports/${story.slug}`}>閱讀完整內容 ↗</Link>}</span>
+        <span className="infographic-copy"><small>{story?.tag ?? '圖卡懶人包'}</small><strong>{item.title}</strong>{story && item.title !== '三大選舉資訊管道' && <Link to={`/reports/${story.slug}`}>閱讀完整內容 ↗</Link>}</span>
       </div>;
     })}</div>
     <dialog ref={dialog} className="infographic-lightbox" aria-label="圖卡大圖瀏覽" onClose={close} onClick={event => { if (event.target === event.currentTarget) close(); }} onKeyDown={event => { if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); } if (event.key === 'ArrowRight') { event.preventDefault(); move(1); } }}>
@@ -324,26 +324,29 @@ function InfographicPage({ data }: { data: Listings }) {
 function HomePage({ data, onInfo }: { data: Listings; onInfo: (info: Info) => void }) {
   const { now, context } = useContext(RenderContext);
   const { hero, sections, stories } = data;
-  const [script, setScript] = useState<string | null>(sections.scripts.items[0]?.id ?? null);
+  const [script, setScript] = useState<string | null>(null);
   const [today, setToday] = useState(() => new Date(now));
   useEffect(() => { setToday(new Date()); const timer = window.setInterval(() => setToday(new Date()), 60_000); return () => clearInterval(timer); }, []);
   const pick = (slugs: string[]) => slugs.flatMap(slug => stories.find(story => story.slug === slug) ?? []);
-  const homeReports = sections.reports.items.flatMap(item => {
-    const story = stories.find(value => value.slug === item.slug);
-    return story ? [{ ...story, title: item.title ?? story.title }] : [];
-  });
+  const homeReports = homepageReportStories(data);
+  const debateStories = listingStories(data, '', '辯論會查核');
 
   return <>
     <PageSeo data={data} />
     {(data.isMock || context.isPreview) && <p className="review-notice page-padding" role="note">{data.site.notice}</p>}
     <section className="hero section-padding grid-texture" id="about" aria-labelledby="hero-title">
-      <div className="hero-intro"><div className="hero-kicker"><span>{hero.kicker}</span><small>2026 ELECTIONS</small></div><h1 id="hero-title">{hero.title.map(line => <span key={line}>{line}</span>)}</h1><p>{hero.description}</p><div className="countdown"><div><span>VOTING DAY</span><time dateTime={hero.electionDate}>{hero.electionDate.replaceAll('-', '.')}</time></div><p>距離投票日還有 <strong>{daysUntil(hero.electionDate, today)}</strong> 天</p></div></div>
+      <div className="hero-intro"><div className="hero-kicker"><span>{hero.kicker}</span><small>2026 ELECTIONS</small></div><h1 id="hero-title">{hero.title.map(line => <span key={line}>{line}</span>)}</h1><p>{hero.description}</p><div className="countdown"><span>投票日 {hero.electionDate.replaceAll('-', '.')}</span><a href="https://vote.cec.gov.tw/home/zh-TW/" target="_blank" rel="noreferrer">開票結果<span className="sr-only">（開啟新視窗）</span></a></div></div>
       <div className="election-facts"><h2>{hero.factsTitle}</h2><ol>{hero.facts.map((fact, index) => <li key={fact.title}><span className="fact-number">{index + 1}</span><div><h3>{fact.title}</h3><p>{fact.description}</p></div></li>)}</ol></div>
     </section>
     {!!homeReports.length && <section className="reports-section section-padding" id="latest" aria-labelledby="latest-title">
       <Carousel stories={homeReports} label={sections.reports.title}
         heading={<h2 id="latest-title">{sections.reports.title}</h2>}
-        footer={<Link className="pill-button section-more" to="/reports">查看全部查核報告<Icon name="arrow" size={16} /></Link>} />
+        footer={<Link className="pill-button section-more" to="/reports?category=%E5%9C%B0%E6%96%B9%E9%81%B8%E8%88%89">查看全部查核報告<Icon name="arrow" size={16} /></Link>} />
+    </section>}
+    {!!debateStories.length && <section className="reports-section section-padding grid-texture" id="debate" aria-labelledby="debate-title">
+      <Carousel stories={debateStories} label="辯論會查核"
+        heading={<h2 id="debate-title">辯論會查核</h2>}
+        footer={<Link className="pill-button section-more" to={`/reports?category=${encodeURIComponent('辯論會查核')}`}>查看全部辯論會查核<Icon name="arrow" size={16} /></Link>} />
     </section>}
     {sections.initiative && <section className="initiative-section section-padding" id="initiative" aria-labelledby="initiative-title">{sections.initiative.content ? <InitiativePanel title={sections.initiative.title} page={sections.initiative.content} description={sections.initiative.description} isMock={data.isMock} embedded /> : <><h2 id="initiative-title">{sections.initiative.title}</h2><p>{sections.initiative.description}</p></>}</section>}
     {!!sections.analyses.slugs.length && <section className="analysis-section section-padding" id="analysis" aria-labelledby="analysis-title">
@@ -362,8 +365,8 @@ function HomePage({ data, onInfo }: { data: Listings; onInfo: (info: Info) => vo
       </div>
     </section>
     <section className="process-section section-padding" id="process" aria-labelledby="process-title"><div className="center-heading"><h2 id="process-title">{sections.process.title}</h2></div><div className="process-grid">{sections.process.items.map(item => <div className="process-card" key={item.id}><span className={`process-icon ${item.tone}`}><Icon name={item.icon} size={30} /></span><h3>{item.title}</h3><p>{item.description}</p>{item.href ? (item.href.startsWith('/') ? <Link className="text-button" to={item.href}>閱讀全文 <span aria-hidden="true">→</span><span className="sr-only">：{item.title}</span></Link> : <a className="text-button" href={item.href} target="_blank" rel="noopener noreferrer">閱讀全文 ↗<span className="sr-only">：{item.title}（開啟新視窗）</span></a>) : <button className="text-button" onClick={() => onInfo(item)}>了解更多 <span aria-hidden="true">→</span><span className="sr-only">：{item.title}</span></button>}</div>)}</div></section>
-    {(!!sections.learning.items.length || !!sections.learning.resources?.length) && <section className="learning-section section-padding" id="learning" aria-labelledby="learning-title"><div className="center-heading"><h2 id="learning-title">{sections.learning.title}</h2></div><div className="learning-grid">{sections.learning.items.map(item => { const story = stories.find(s => s.slug === item.slug); return story && <div key={item.slug} className="learning-item"><Link to={`/reports/${item.slug}`} className="learning-art" tabIndex={-1} aria-hidden="true"><Illustration image={story.image} /></Link><div><span className="learning-topic">{item.badge}</span><h3>{story.title}</h3><p>{story.description}</p><Link to={`/reports/${item.slug}`}>閱讀教學指南<Icon name="arrow" size={16} /><span className="sr-only">：{story.title}</span></Link></div></div>; })}{sections.learning.resources?.map(item => <div className="learning-item" key={item.title}><div><h3>{item.title}</h3><p>{item.description}</p>{item.href && (item.href.startsWith('/') ? <Link to={item.href}>閱讀教學指南 ↗</Link> : <a href={item.href} target="_blank" rel="noopener noreferrer">閱讀教學指南 ↗</a>)}</div></div>)}</div></section>}
-    <section className="activities-section section-padding" id="activities" aria-labelledby="activities-title"><div className="activities-inner"><h2 id="activities-title">{sections.activities.title}</h2><div className="activity-list">{sections.activities.items.map(item => <div className="activity" key={item.id}><span className={`activity-date ink-${item.tone}`}>{item.dateLabel}</span><div className="activity-content"><span className="tag neutral">{item.tag}</span><h3>{item.title}</h3><p>{item.description}</p></div>{item.cta && (item.href ? <a className="button primary" href={item.href} target="_blank" rel="noopener noreferrer">{item.cta}<span className="sr-only">：{item.title}（開啟新視窗）</span> ↗</a> : <button className="button primary" onClick={() => onInfo(item)}>{item.cta}<span className="sr-only">：{item.title}</span><span aria-hidden="true">↗</span></button>)}</div>)}</div></div></section>
+    {(!!sections.learning.items.length || !!sections.learning.resources?.length) && <section className="learning-section section-padding" id="learning" aria-labelledby="learning-title"><div className="center-heading"><h2 id="learning-title">{sections.learning.title}</h2></div><div className={`learning-grid ${sections.learning.items.length + (sections.learning.resources?.length ?? 0) === 1 ? 'single-resource' : ''}`}>{sections.learning.items.map(item => { const story = stories.find(s => s.slug === item.slug); return story && <div key={item.slug} className="learning-item"><Link to={`/reports/${item.slug}`} className="learning-art" tabIndex={-1} aria-hidden="true"><Illustration image={story.image} /></Link><div><span className="learning-topic">{item.badge}</span><h3>{story.title}</h3><p>{story.description}</p><Link to={`/reports/${item.slug}`}>閱讀教學指南<Icon name="arrow" size={16} /><span className="sr-only">：{story.title}</span></Link></div></div>; })}{sections.learning.resources?.map(item => <div className="learning-item" key={item.title}><div><h3>{item.title}</h3><p>{item.description}</p>{item.href && (item.href.startsWith('/') ? <Link to={item.href}>閱讀教學指南 ↗</Link> : <a href={item.href} target="_blank" rel="noopener noreferrer">閱讀教學指南 ↗</a>)}</div></div>)}</div></section>}
+    <section className="activities-section section-padding" id="activities" aria-labelledby="activities-title"><div className="activities-inner"><h2 id="activities-title">{sections.activities.title}</h2><div className="activity-list">{sections.activities.items.map(item => <div className="activity" key={item.id}><span className={`activity-date ink-${item.tone}`}>{item.dateLabel}</span><div className="activity-content"><span className="tag neutral">{item.tag}</span><h3>{item.title}</h3><p>{item.description}</p></div>{item.cta && (item.href ? item.href.startsWith('/') ? <Link className="button primary" to={item.href}>{item.cta}<span className="sr-only">：{item.title}</span> ↗</Link> : <a className="button primary" href={item.href} target="_blank" rel="noopener noreferrer">{item.cta}<span className="sr-only">：{item.title}（開啟新視窗）</span> ↗</a> : <button className="button primary" onClick={() => onInfo(item)}>{item.cta}<span className="sr-only">：{item.title}</span><span aria-hidden="true">↗</span></button>)}</div>)}</div></div></section>
   </>;
 }
 
@@ -377,14 +380,14 @@ function ListingsPage({ data }: { data: Listings }) {
   const category = data.sections.reports.categories.includes(requestedCategory as typeof data.sections.reports.categories[number]) ? requestedCategory! : '全部';
   const [visible, setVisible] = useState(LISTING_PAGE_SIZE);
   useEffect(() => setVisible(LISTING_PAGE_SIZE), [query, category]);
-  const stories = searchStories(query ? data.stories : data.stories.filter(story => story.kind === 'report'), query, category);
+  const stories = listingStories(data, query, category);
   function update(key: string, value: string) { const next = new URLSearchParams(params); if (value && value !== '全部') next.set(key, value); else next.delete(key); setParams(next); }
   return <section className="listing-page section-padding grid-texture"><PageSeo data={data} />
     <nav className="breadcrumbs" aria-label="麵包屑"><Link to="/">首頁</Link><span aria-hidden="true">／</span><span>{query ? '搜尋結果' : '查核報告'}</span></nav>
     <span className="eyebrow">THE FACTCHECK INDEX</span>
     <h1>{query ? '尋找資訊的真實脈絡' : '選舉查核報告'}</h1>
     <p className="listing-intro">彙整台灣事實查核中心針對 2026 地方選舉與公投議題發布的查核報告，隨最新查證進度持續更新。</p>
-    <div className="listing-filters"><div className="segmented" role="group" aria-label="篩選報告分類">{['全部', ...data.sections.reports.categories].map(value => <button key={value} aria-pressed={category === value} onClick={() => update('category', value)}>{value === '公投議題' ? '公投' : value}</button>)}</div><p role="status">{query && <>「{query}」・</>}{stories.length} 篇內容</p></div>
+    <div className="listing-filters"><div className="segmented" role="group" aria-label="篩選報告分類">{['全部', ...data.sections.reports.categories].map(value => <button key={value} aria-pressed={category === value} onClick={() => update('category', value)}>{value === '地方選舉' ? '地方選舉＆公投' : value === '公投議題' ? '公投' : value}</button>)}</div><p role="status">{query && <>「{query}」・</>}{stories.length} 篇內容</p></div>
     {stories.length ? <>
       <div className="listing-grid">{stories.map((story, index) => <StoryCard story={story} key={story.slug} hidden={index >= visible} />)}</div>
       {stories.length > visible && <div className="listing-more"><button className="pill-button" type="button" onClick={() => setVisible(count => count + LISTING_PAGE_SIZE)}>載入更多報告<span className="sr-only">（尚有 {stories.length - visible} 篇）</span></button></div>}
@@ -411,9 +414,21 @@ function InlineContent({ content }: { content: Extract<ContentBlock, { type: 'pa
   })}</>;
 }
 
-function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
+function ContentBlocks({ blocks, trimParagraphEdges = false }: { blocks: ContentBlock[]; trimParagraphEdges?: boolean }) {
   return <div className="article-content">{blocks.map((block, index) => {
-    if (block.type === 'paragraph') return <p key={index}><InlineContent content={block.content} /></p>;
+    if (block.type === 'paragraph') {
+      const content = trimParagraphEdges ? block.content.map(run => ({ ...run })) : block.content;
+      if (trimParagraphEdges) {
+        while (content.length && !content[0].text.trim()) content.shift();
+        while (content.length && !content[content.length - 1].text.trim()) content.pop();
+        if (content.length) {
+          content[0].text = content[0].text.trimStart();
+          content[content.length - 1].text = content[content.length - 1].text.trimEnd();
+        }
+      }
+      return content.length ? <p key={index}><InlineContent content={content} /></p> : null;
+    }
+    if (block.type === 'note') return <aside className="editor-note"><p><InlineContent content={block.content} /></p></aside>;
     if (block.type === 'heading') {
       const Heading = block.level === 3 ? 'h3' : 'h4';
       return <Heading key={index}><InlineContent content={block.content} /></Heading>;
@@ -435,30 +450,43 @@ function ArticleBody({ report, data }: { report: Report; data: Listings }) {
   const { context } = useContext(RenderContext);
   if (report.initiativeContent) return <InitiativePage report={report} />;
   const isGuide = report.kind === 'guide' || report.category === '選舉工具箱';
+  const listingCategory = (report.kind !== 'report' || report.verdictGuideSlug) && report.category && data.sections.reports.categories.includes(report.category) ? report.category : null;
+  const categoryPath = listingCategory ? `/reports?category=${encodeURIComponent(listingCategory)}` : null;
+  const showSources = report.kind !== 'report' && report.sources.length > 0;
   const related = report.relatedSlugs.flatMap(slug => data.stories.find(story => story.slug === slug) ?? []);
+  const verdictGuide = data.stories.find(story => story.slug === report.verdictGuideSlug);
   const kind = report.kind === 'report' ? '查核報告' : report.kind === 'analysis' ? '資訊操弄解析' : report.category === '選舉工具箱' ? '選舉工具箱' : '查核學堂';
   return <article className="report-page">
-    <nav className="breadcrumbs" aria-label="麵包屑"><Link to="/">首頁</Link><span aria-hidden="true">／</span><Link to={report.kind === 'report' ? '/reports' : report.kind === 'analysis' ? '/#analysis' : isGuide ? '/#process' : '/#learning'}>{kind}</Link>{report.category && report.category !== kind && <><span aria-hidden="true">／</span><span>{report.category}</span></>}</nav>
+    <nav className="breadcrumbs" aria-label="麵包屑"><Link to="/">首頁</Link><span aria-hidden="true">／</span><Link to={categoryPath ?? (report.kind === 'report' ? '/reports' : report.kind === 'analysis' ? '/#analysis' : isGuide ? '/#process' : '/#learning')}>{listingCategory ?? kind}</Link>{!listingCategory && report.category && report.category !== kind && <><span aria-hidden="true">／</span><span>{report.category}</span></>}</nav>
     <div className="article-tags">{report.tags.map(tag => <span className={`tag ${tag === report.verdict ? `verdict-tag ${verdictClass(tag)}` : 'topic-tag'}`} key={tag}>{tag}</span>)}</div>
-    <h1>{report.title}</h1>{!isGuide && <p className="article-finding">{report.finding}</p>}
-    <div className="article-meta">{report.published && <span><strong>發佈：</strong><time dateTime={report.published}>{report.published}</time></span>}{!isGuide && <>{report.updated && <span><strong>更新：</strong><time dateTime={report.updated}>{report.updated}</time></span>}<span><strong>報告編號：</strong>{report.reportId}</span><span><strong>查核記者：</strong>{report.reporter}</span><span><strong>責任編輯：</strong>{report.editor}</span></>}</div>
+    <h1>{report.title}</h1>{!isGuide && (!report.bodySections || report.presentation?.showFinding === true) && <p className="article-finding">{report.finding}</p>}
+    <div className="article-meta">{report.published && <span><strong>發佈：</strong><time dateTime={report.published}>{report.published}</time></span>}{!isGuide && <>{report.updated && <span><strong>更新：</strong><time dateTime={report.updated}>{report.updated}</time></span>}{report.presentation?.showReportMetadata !== false && <>{report.reportId && report.reportId !== '—' && <span><strong>報告編號：</strong>{report.reportId}</span>}<span><strong>查核記者：</strong>{report.reporter}</span><span><strong>責任編輯：</strong>{report.editor}</span></>}</>}</div>
     {report.isMock ? <p className="article-mock-note"><span className="tag neutral">MOCK DATA</span> 本文為虛構示範，不代表真實事件或查核結論。</p> : (data.isMock || context.isPreview) && <p className="article-mock-note"><span className="tag neutral">PREVIEW</span> {data.site.notice}</p>}
-    <div className="article-toolbar">{!isGuide && <nav aria-label="文章目錄"><span>內容：</span><a href="#background">背景</a><a href="#verification">{report.kind === 'report' ? '查核' : '解析'}</a>{!!report.supplementarySections?.length && <a href="#supplementary">補充資料</a>}{report.sources.length > 0 && <a href="#sources">資料來源</a>}</nav>}<ShareTools report={report} data={data} /></div>
-    {report.image && <figure className="article-cover"><Illustration image={report.image} eager /><figcaption>{report.imageCaption}</figcaption></figure>}
-    {isGuide ? <div className="article-section guide-body">
+    <div className="article-toolbar">{!isGuide && report.presentation?.showContentsNavigation !== false && <nav aria-label="文章目錄"><span>內容：</span>{report.bodySections ? report.bodySections.filter(section => section.title.trim()).map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>) : <><a href="#background">背景</a><a href="#verification">{report.kind === 'report' ? '查核' : '解析'}</a>{!!report.supplementarySections?.length && <a href="#supplementary">補充資料</a>}{showSources && <a href="#sources">資料來源</a>}</>}</nav>}<ShareTools report={report} data={data} /></div>
+    {report.image && report.presentation?.showCoverImage !== false && <figure className="article-cover"><Illustration image={report.image} eager /><figcaption>{report.imageCaption}</figcaption></figure>}
+    {report.bodySections && !isGuide && report.presentation?.showSummary !== false && !!report.summaryBlocks?.length && <section className="article-summary" aria-label={report.kind === 'report' ? '查核摘要' : '重點摘要'}><ContentBlocks blocks={report.summaryBlocks} trimParagraphEdges /></section>}
+    {report.bodySections ? <div className="article-section source-body">{report.introParagraphs?.map((paragraph, index) => <p key={`intro-${index}`}>{paragraph}</p>)}{report.introBlocks?.length ? <ContentBlocks blocks={report.introBlocks} /> : null}{report.bodySections.map(section => <section className="guide-section" id={section.id} key={section.id}>{section.title.trim() && <h2>{section.title}</h2>}<SectionContent section={section} /></section>)}</div> : isGuide ? <div className="article-section guide-body">
       <SectionContent section={report.background} />
       {report.checkSections.map(section => <section className="guide-section" id={section.id} key={section.id}><h2>{section.title}</h2><SectionContent section={section} /></section>)}
       {report.supplementarySections?.map(section => <section className="guide-section" id={section.id} key={section.id}><h2>{section.title}</h2><SectionContent section={section} /></section>)}
     </div> : <>
-    <section className="article-summary" aria-labelledby="summary-heading"><h2 id="summary-heading">{report.kind === 'report' ? '查核摘要' : '重點摘要'}</h2>{report.summaryBlocks ? <ContentBlocks blocks={report.summaryBlocks} /> : <ol>{report.summaryPoints.map(point => <li key={point}>{point}</li>)}</ol>}{report.summaryClose && <p>{report.summaryClose}</p>}</section>
+    {report.presentation?.showSummary !== false && <section className="article-summary" aria-labelledby="summary-heading"><h2 id="summary-heading">{report.kind === 'report' ? '查核摘要' : '重點摘要'}</h2>{report.summaryBlocks ? <ContentBlocks blocks={report.summaryBlocks} trimParagraphEdges /> : <ol>{report.summaryPoints.map(point => <li key={point}>{point}</li>)}</ol>}{report.summaryClose && <p>{report.summaryClose}</p>}</section>}
     <section className="article-section" id="background"><h2>{report.background.title}</h2><SectionContent section={report.background} /></section>
     <section className="article-section" id="verification"><h2>{report.kind === 'report' ? '查核' : '深入解析'}</h2>{report.checkSections.map(section => <section className="check-section" key={section.id} id={section.id}><h3>{section.title}</h3><SectionContent section={section} /></section>)}</section>
     {!!report.supplementarySections?.length && <section className="article-section" id="supplementary"><h2>補充資料</h2>{report.supplementarySections.map(section => <section className="check-section" key={section.id} id={section.id}><h3>{section.title}</h3><SectionContent section={section} /></section>)}</section>}
     </>}
-    {report.sources.length > 0 && <section className="article-section article-sources" id="sources"><h2>資料來源與說明</h2><ul>{report.sources.map(source => <li key={source.label}><strong>{source.href ? <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> : source.label}</strong><p>{source.note}</p></li>)}</ul></section>}
-    {report.kind === 'report' && <aside className="verdict-legend" aria-label="查核結果說明"><p>查核結果說明：</p><ul>{['錯誤', '部分錯誤', '事實釐清', '正確'].map((label, index) => <li key={label}><span className={`legend-dot verdict-${index}`} />{label}</li>)}</ul></aside>}
+    {!!report.organizationGroups?.length && <div className="article-organizations">{report.organizationGroups.map(group => <section className="article-section organization-group" id={group.id} aria-labelledby={`${group.id}-heading`} key={group.id}>
+      <h2 id={`${group.id}-heading`}>{group.title}</h2>
+      {group.description && <p className="organization-description">{group.description}</p>}
+      <ul className="organization-grid" role="list">{group.organizations.map(organization => <li className="organization-card" key={organization.name}>
+        <div className={`organization-logo${organization.logoLayout === 'wide' ? ' organization-logo-wide' : ''}`}><img src={publicPath(organization.logo.src)} alt="" loading="lazy" decoding="async" /></div>
+        <span className="organization-name">{organization.name}</span>
+      </li>)}</ul>
+    </section>)}</div>}
+    {showSources && <section className="article-section article-sources" id="sources"><h2>資料來源與說明</h2><ul>{report.sources.map(source => <li key={source.label}><strong>{source.href ? <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> : source.label}</strong><p>{source.note}</p></li>)}</ul></section>}
+    {report.kind === 'report' && !report.bodySections && <aside className="verdict-legend" aria-label="查核結果說明"><p>查核結果說明：</p>{verdictGuide ? <Link to={`/reports/${verdictGuide.slug}`}>{verdictGuide.title} →</Link> : <ul>{['錯誤', '部分錯誤', '事實釐清', '正確'].map((label, index) => <li key={label}><span className={`legend-dot verdict-${index}`} />{label}</li>)}</ul>}</aside>}
     {related.length > 0 && <section className="related-reports"><h2>{report.kind === 'report' ? '相關查核報告' : '延伸閱讀'}</h2><div className="related-grid">{related.map(story => <StoryCard key={story.slug} story={story} compact />)}</div></section>}
-    <Link className="back-link" to={isGuide ? '/#process' : '/reports'}>{isGuide ? '← 返回選舉工具箱' : '← 返回完整報告列表'}</Link>
+    <Link className="back-link" to={categoryPath ?? (isGuide ? '/#process' : '/reports')}>{listingCategory ? `← 返回${listingCategory}` : isGuide ? '← 返回選舉工具箱' : '← 返回完整報告列表'}</Link>
   </article>;
 }
 
