@@ -169,9 +169,9 @@ test('provided covers match reports while unfilled dates stay absent', () => {
   assert.equal(data.sections.shorts?.items[1]?.title, '選務出錯不等於作票，避免斷章取義的質疑');
   assert.equal(youtubeVideoId(data.sections.shorts!.items[1].url), '_FYeu6bMnt0');
   assert.deepEqual(data.sections.infographics?.slugs, [
-    'debunk-election-fraud-rumor-scripts',
     'post-election-ballot-bundling-practice-gap',
     'post-election-referendum-ballot-distribution',
+    'debunk-election-fraud-rumor-scripts',
     'voting-ng-behaviors-compilation',
     'election-common-eight-qa',
     'reliable-taiwan-election-information-channels-explained',
@@ -182,11 +182,13 @@ test('provided covers match reports while unfilled dates stay absent', () => {
     'four-types-election-rigging-rumors-debunked-facts',
   ]);
   const bundlingGap = data.sections.infographics?.items?.find(item => item.slug === 'post-election-ballot-bundling-practice-gap');
-  assert.equal(bundlingGap?.title, '[選後查核]為何整票規定和實務有落差？');
+  assert.equal(bundlingGap?.title, '[選後查核]整票規定和實務有落差？');
+  assert.equal(data.sections.infographics?.items[0]?.slug, 'post-election-ballot-bundling-practice-gap');
   assert.equal(bundlingGap?.cards.length, 8);
   assert.deepEqual(bundlingGap?.cards.map(card => card.image.src), Array.from({ length: 8 }, (_, index) => `/images/infographics/post-election-ballot-bundling-practice-gap-${index + 1}.webp`));
   const referendumBallotDistribution = data.sections.infographics?.items?.find(item => item.slug === 'post-election-referendum-ballot-distribution');
   assert.equal(referendumBallotDistribution?.title, '[選後查核]釐清公投領票標準');
+  assert.equal(data.sections.infographics?.items[1]?.slug, 'post-election-referendum-ballot-distribution');
   assert.equal(referendumBallotDistribution?.cards.length, 6);
   assert.deepEqual(referendumBallotDistribution?.cards.map(card => card.image.src), Array.from({ length: 6 }, (_, index) => `/images/infographics/post-election-referendum-ballot-distribution-${index + 1}.webp`));
   const fraudRumorScripts = data.sections.infographics?.items?.find(item => item.slug === 'debunk-election-fraud-rumor-scripts');
