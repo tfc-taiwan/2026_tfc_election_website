@@ -166,8 +166,12 @@ test('provided covers match reports while unfilled dates stay absent', () => {
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
   assert.equal(data.stories.find(story => story.slug === 'five-star-flag-fine-2020-proposal-not-passed')?.image?.src, '/images/covers/five-star-flag-fine-2020-proposal-not-passed.jpg');
   assert.equal(data.stories.find(story => story.slug === 'deepfake-pledge')?.image, null);
+  assert.equal(data.sections.shorts?.items[1]?.title, '選務出錯不等於作票，避免斷章取義的質疑');
+  assert.equal(youtubeVideoId(data.sections.shorts!.items[1].url), '_FYeu6bMnt0');
   assert.deepEqual(data.sections.infographics?.slugs, [
     'debunk-election-fraud-rumor-scripts',
+    'post-election-ballot-bundling-practice-gap',
+    'post-election-referendum-ballot-distribution',
     'voting-ng-behaviors-compilation',
     'election-common-eight-qa',
     'reliable-taiwan-election-information-channels-explained',
@@ -177,22 +181,30 @@ test('provided covers match reports while unfilled dates stay absent', () => {
     'avoid-candidate-masks-when-voting',
     'four-types-election-rigging-rumors-debunked-facts',
   ]);
-  const fraudRumorScripts = data.sections.infographics?.items?.[0];
+  const bundlingGap = data.sections.infographics?.items?.find(item => item.slug === 'post-election-ballot-bundling-practice-gap');
+  assert.equal(bundlingGap?.title, '[選後查核]為何整票規定和實務有落差？');
+  assert.equal(bundlingGap?.cards.length, 8);
+  assert.deepEqual(bundlingGap?.cards.map(card => card.image.src), Array.from({ length: 8 }, (_, index) => `/images/infographics/post-election-ballot-bundling-practice-gap-${index + 1}.webp`));
+  const referendumBallotDistribution = data.sections.infographics?.items?.find(item => item.slug === 'post-election-referendum-ballot-distribution');
+  assert.equal(referendumBallotDistribution?.title, '[選後查核]釐清公投領票標準');
+  assert.equal(referendumBallotDistribution?.cards.length, 6);
+  assert.deepEqual(referendumBallotDistribution?.cards.map(card => card.image.src), Array.from({ length: 6 }, (_, index) => `/images/infographics/post-election-referendum-ballot-distribution-${index + 1}.webp`));
+  const fraudRumorScripts = data.sections.infographics?.items?.find(item => item.slug === 'debunk-election-fraud-rumor-scripts');
   assert.equal(fraudRumorScripts?.title, '破解作票謠言劇本');
   assert.equal(fraudRumorScripts?.cards.length, 8);
   assert.deepEqual(fraudRumorScripts?.cards.map(card => card.image.src), Array.from({ length: 8 }, (_, index) => `/images/debunk-election-fraud-rumor-scripts-${index + 1}.png`));
-  const votingNgBehaviors = data.sections.infographics?.items?.[1];
+  const votingNgBehaviors = data.sections.infographics?.items?.find(item => item.slug === 'voting-ng-behaviors-compilation');
   assert.equal(votingNgBehaviors?.title, '投票NG行為大整理');
   assert.equal(votingNgBehaviors?.cards.length, 8);
   assert.deepEqual(votingNgBehaviors?.cards.map(card => card.image.src), Array.from({ length: 8 }, (_, index) => `/images/voting-ng-behaviors-compilation-${index + 1}.png`));
-  const electionQa = data.sections.infographics?.items?.[2];
+  const electionQa = data.sections.infographics?.items?.find(item => item.slug === 'election-common-eight-qa');
   assert.equal(electionQa?.title, '選舉常見八大Q&A');
   assert.equal(electionQa?.cards.length, 9);
   assert.deepEqual(electionQa?.cards.map(card => card.image.src), Array.from({ length: 9 }, (_, index) => `/images/election-common-eight-qa-${index + 1}.png`));
-  const informationChannels = data.sections.infographics?.items?.[3];
+  const informationChannels = data.sections.infographics?.items?.find(item => item.slug === 'reliable-taiwan-election-information-channels-explained');
   assert.equal(informationChannels?.title, '三大選舉資訊管道');
   assert.deepEqual(informationChannels?.cards.map(card => card.image.src), Array.from({ length: 7 }, (_, index) => `/images/reliable-election-information-channels-portrait-${index + 1}.png`));
-  const referendumKnowledge = data.sections.infographics?.items?.[4];
+  const referendumKnowledge = data.sections.infographics?.items?.find(item => item.slug === 'referendum-essential-knowledge');
   assert.equal(referendumKnowledge?.title, '公投必備知識');
   assert.deepEqual(referendumKnowledge?.cards.map(card => card.image.src), Array.from({ length: 7 }, (_, index) => `/images/referendum-essential-knowledge-${index + 1}.png`));
   const upper = data.sections.infographics?.items?.find(item => item.slug === 'ten-ng-voting-behaviors-part-1');
