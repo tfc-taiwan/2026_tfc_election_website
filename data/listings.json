@@ -1912,9 +1912,9 @@
     },
     "infographics": {
       "slugs": [
-        "debunk-election-fraud-rumor-scripts",
         "post-election-ballot-bundling-practice-gap",
         "post-election-referendum-ballot-distribution",
+        "debunk-election-fraud-rumor-scripts",
         "voting-ng-behaviors-compilation",
         "election-common-eight-qa",
         "reliable-taiwan-election-information-channels-explained",
@@ -1925,6 +1925,118 @@
         "four-types-election-rigging-rumors-debunked-facts"
       ],
       "items": [
+        {
+          "slug": "post-election-ballot-bundling-practice-gap",
+          "title": "[選後查核]整票規定和實務有落差？",
+          "description": "[選後查核]整票規定和實務有落差？圖卡，共 8 張。",
+          "cards": [
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-1.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 1 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 1 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-2.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 2 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 2 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-3.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 3 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 3 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-4.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 4 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 4 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-5.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 5 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 5 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-6.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 6 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 6 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-7.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 7 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 7 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-8.webp",
+                "alt": "[選後查核]整票規定和實務有落差？圖卡，第 8 張"
+              },
+              "caption": "[選後查核]整票規定和實務有落差？｜第 8 張"
+            }
+          ]
+        },
+        {
+          "slug": "post-election-referendum-ballot-distribution",
+          "title": "[選後查核]釐清公投領票標準",
+          "description": "[選後查核]釐清公投領票標準圖卡，共 6 張。",
+          "cards": [
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-1.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 1 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 1 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-2.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 2 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 2 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-3.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 3 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 3 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-4.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 4 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 4 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-5.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 5 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 5 張"
+            },
+            {
+              "image": {
+                "src": "/images/infographics/post-election-referendum-ballot-distribution-6.webp",
+                "alt": "[選後查核]釐清公投領票標準圖卡，第 6 張"
+              },
+              "caption": "[選後查核]釐清公投領票標準｜第 6 張"
+            }
+          ]
+        },
         {
           "slug": "debunk-election-fraud-rumor-scripts",
           "title": "破解作票謠言劇本",
@@ -1985,118 +2097,6 @@
                 "alt": "破解作票謠言劇本圖卡，第 8 張"
               },
               "caption": "破解作票謠言劇本｜第 8 張"
-            }
-          ]
-        },
-        {
-          "slug": "post-election-ballot-bundling-practice-gap",
-          "title": "[選後查核]為何整票規定和實務有落差？",
-          "description": "[選後查核]為何整票規定和實務有落差？圖卡，共 8 張。",
-          "cards": [
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-1.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 1 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 1 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-2.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 2 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 2 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-3.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 3 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 3 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-4.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 4 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 4 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-5.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 5 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 5 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-6.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 6 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 6 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-7.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 7 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 7 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-ballot-bundling-practice-gap-8.webp",
-                "alt": "[選後查核]為何整票規定和實務有落差？圖卡，第 8 張"
-              },
-              "caption": "[選後查核]為何整票規定和實務有落差？｜第 8 張"
-            }
-          ]
-        },
-        {
-          "slug": "post-election-referendum-ballot-distribution",
-          "title": "[選後查核]釐清公投領票標準",
-          "description": "[選後查核]釐清公投領票標準圖卡，共 6 張。",
-          "cards": [
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-1.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 1 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 1 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-2.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 2 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 2 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-3.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 3 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 3 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-4.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 4 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 4 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-5.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 5 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 5 張"
-            },
-            {
-              "image": {
-                "src": "/images/infographics/post-election-referendum-ballot-distribution-6.webp",
-                "alt": "[選後查核]釐清公投領票標準圖卡，第 6 張"
-              },
-              "caption": "[選後查核]釐清公投領票標準｜第 6 張"
             }
           ]
         },
