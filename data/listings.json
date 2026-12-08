@@ -160,6 +160,21 @@
   },
   "stories": [
     {
+      "slug": "taichung-vote-count-crossover-misinterpretation",
+      "title": "網傳「台中市藍綠候選人得票交叉相同，必定有人犯罪」是錯誤解讀統計結果",
+      "date": "2026-12-08",
+      "kind": "report",
+      "tag": "政治與政策",
+      "category": "地方選舉",
+      "image": {
+        "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4441-1-1024x1024.jpg",
+        "alt": "網傳「台中市藍綠候選人得票交叉相同，必定有人犯罪」是錯誤解讀統計結果"
+      },
+      "description": "九合一選舉結束，近日網路流傳台中市長選舉有多組投開票所出現藍綠候選人得票數「交叉相同」情形，並聲稱「必定是有人犯罪」；經查證，在數學上，此「多重比較」現象並不罕見，台中市出現33組交叉配對仍屬正常範圍。",
+      "tone": "cyan",
+      "verdict": "錯誤"
+    },
+    {
       "slug": "taichung-13-polling-stations-same-votes",
       "title": "網傳「台中有13個投開票所候選人票數都一樣」是統計上的正常現象，無法推論作票",
       "date": "2026-12-08",
@@ -1376,6 +1391,10 @@
         "辯論會查核"
       ],
       "items": [
+        {
+          "slug": "taichung-vote-count-crossover-misinterpretation",
+          "title": "網傳「台中市藍綠候選人得票交叉相同，必定有人犯罪」是錯誤解讀統計結果"
+        },
         {
           "slug": "taichung-13-polling-stations-same-votes",
           "title": "網傳「台中有13個投開票所候選人票數都一樣」是統計上的正常現象，無法推論作票",
