@@ -66,15 +66,13 @@ test('latest reports follow the requested editorial order and existing editorial
     'wenshan-polling-station-vote-count-error-corrected',
     'taipei-polling-station-808-shen-po-yang-votes-assigned-to-chiang-wan-an-corrected',
     'taichung-nantun-election-vote-counting-irregularity-corrected',
-    'tucheng-election-dispute-not-ballot-theft',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
-    '2026-12-08',
+    '2026-12-08', '2026-12-08',
     '2026-12-04', '2026-12-04', '2026-12-04',
     '2026-12-02', '2026-12-02', '2026-12-02',
     '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01',
     '2026-11-30', '2026-11-30', '2026-11-30',
-    '2026-11-29',
   ]);
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
