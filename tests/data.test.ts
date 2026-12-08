@@ -51,6 +51,8 @@ test('all listing references resolve to unique, matching report files and local 
 
 test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => item.slug), [
+    'taichung-vote-count-crossover-misinterpretation',
+    'taichung-13-polling-stations-same-votes',
     'chiang-ho-vote-tally-error-corrected',
     'kaohsiung-referendum-vote-counting-controversy',
     'shen-po-yang-taipei-polling-station-vote-count-fact-check',
@@ -68,12 +70,12 @@ test('latest reports follow the requested editorial order and existing editorial
     'referendum-ballot-election-voting-procedure-fact-check',
   ]);
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+    '2026-12-08', '2026-12-08',
     '2026-12-04', '2026-12-04', '2026-12-04',
     '2026-12-02', '2026-12-02', '2026-12-02',
     '2026-12-01', '2026-12-01', '2026-12-01', '2026-12-01',
     '2026-11-30', '2026-11-30', '2026-11-30',
-    '2026-11-29',
-    '2026-11-28',
+    '2026-11-30',
   ]);
   const referendumSlug = '1128-referendum-fake-news-nuclear-free-policy';
   const reservoirSlug = 'reservoir-solar-power-environmental-impact-assessment-debate';
@@ -160,7 +162,7 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 81);
+  assert.equal(data.stories.length, 83);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
