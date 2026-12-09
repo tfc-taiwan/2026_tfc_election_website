@@ -50,7 +50,6 @@ test('all listing references resolve to unique, matching report files and local 
 });
 
 test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
-test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
   assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => item.slug), [
     'taichung-vote-count-crossover-misinterpretation',
     'chiang-ho-vote-tally-error-corrected',
