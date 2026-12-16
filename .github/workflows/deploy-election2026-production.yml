@@ -58,8 +58,11 @@ jobs:
       - name: Release production Worker without changing routes
         run: |
           RELEASE_TAG="prod-${GITHUB_SHA:0:12}"
-          npx --no-install wrangler versions upload --config wrangler.jsonc --tag "$RELEASE_TAG"
-          npx --no-install wrangler versions deploy --config wrangler.jsonc --version-tag "$RELEASE_TAG" --yes
+          set -o pipefail
+          npx --no-install wrangler versions upload --config wrangler.jsonc --tag "$RELEASE_TAG" | tee /tmp/wrangler-upload.log
+          VERSION_ID=$(grep -oE 'Worker Version ID: [0-9a-f-]{36}' /tmp/wrangler-upload.log | awk '{print $4}')
+          test -n "$VERSION_ID"
+          npx --no-install wrangler versions deploy "$VERSION_ID@100%" --config wrangler.jsonc --yes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: a1bad46d553cafed5f25a324dbc854d7
