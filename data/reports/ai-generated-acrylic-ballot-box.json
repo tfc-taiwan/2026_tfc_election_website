@@ -1,0 +1,758 @@
+{
+  "version": 1,
+  "isMock": false,
+  "slug": "ai-generated-acrylic-ballot-box",
+  "seo": {
+    "title": "網路流傳AI生成的「壓克力透明票匭圖片」誤導視聽｜2026 選舉工具箱",
+    "description": "九合一選舉過後，針對選務討論不斷。近期網路流傳，台灣過去投票就是用「透明壓克力票匭」，並附上一張2008年投票的照片佐證。事實上，基於秘密投票原則，台灣從未使用過透明票匭，2014年會改為紙製票匭，主要是為了搬運及成本考量。",
+    "image": {
+      "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4454-1-1024x1024.jpg",
+      "alt": "網路流傳AI生成的「壓克力透明票匭圖片」誤導視聽",
+      "width": 1024,
+      "height": 1024,
+      "type": "image/jpeg"
+    },
+    "noindex": false,
+    "authorType": "Person"
+  },
+  "kind": "report",
+  "category": "地方選舉",
+  "title": "網傳「以前就是透明壓克力票匭，嚴實謹慎，一點都不能馬虎」？",
+  "finding": "基於投票秘密原則，台灣選舉從未使用透明票匭，網傳圖片是AI生成",
+  "verdict": "錯誤",
+  "tags": [
+    "地方選舉",
+    "政治與政策"
+  ],
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "reportId": "4454",
+  "reporter": "宋思彤",
+  "editor": "陳偉婷",
+  "image": {
+    "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4454-1-1024x1024.jpg",
+    "alt": "網路流傳AI生成的「壓克力透明票匭圖片」誤導視聽"
+  },
+  "summaryPoints": [
+    "九合一選舉過後，針對選務討論不斷。近期網路流傳，台灣過去投票就是用「透明壓克力票匭」，並附上一張2008年投票的照片佐證。事實上，基於秘密投票原則，台灣從未使用過透明票匭，2014年會改為紙製票匭，主要是為了搬運及成本考量。",
+    "一、網傳圖片日期為民國97年，正值2008年總統大選。查詢過去報導，發現曾有媒體刊登時任候選人馬英九的投票照片，照片中的投票箱是不透明的「硬殼式投票匭」。",
+    "二、網傳圖片經過檢測，偵測到SynthID浮水印，是由AI生成的假照片。",
+    "三、不論是中選會、選委會、選務人員、專家學者均多次強調，因為秘密投票原則，台灣從未使用過透明票匭，開始投票前也會請民眾檢查票箱內有無異物，確認沒問題才會加封。",
+    "每逢選舉年，「透明票匭」的傳言都會在網路上流傳，近期甚至AI問答引用錯誤資料，可能擴大加速錯誤資訊傳播。"
+  ],
+  "summaryClose": "",
+  "presentation": {
+    "showReportMetadata": true,
+    "showSummary": true,
+    "showContentsNavigation": true,
+    "showCoverImage": true,
+    "showFinding": true
+  },
+  "background": {
+    "id": "background",
+    "title": "背景",
+    "paragraphs": [
+      "近期社群媒體流傳一則透明壓克力投票箱的貼文，發文者附上一張2008年選舉的投票照片，並宣稱「以前就是透明壓克力票匭」；反觀現在的「暗黑票箱」，不僅裡面有夾層，頭還可以埋進票箱內上下其手，讓神聖的一票成為骯髒的選舉。",
+      "貼文後續遭到刪除，但相關圖片已經被網友留存，並在社群媒體流傳。"
+    ],
+    "blocks": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "text": "近期社群媒體流傳一則透明壓克力投票箱的貼文，發文者附上一張2008年選舉的投票照片，並宣稱「以前就是透明壓克力票匭」；反觀現在的「暗黑票箱」，不僅裡面有夾層，頭還可以埋進票箱內上下其手，讓神聖的一票成為骯髒的選舉。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "text": "貼文後續遭到刪除，但相關圖片已經被網友留存，並在社群媒體流傳。"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "image": {
+          "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4454-2.jpg",
+          "alt": "社群網站流傳訊息截圖"
+        },
+        "caption": "社群網站流傳訊息截圖"
+      }
+    ]
+  },
+  "checkSections": [
+    {
+      "id": "check-1",
+      "title": "查核",
+      "paragraphs": [
+        "查核中心觀察網傳圖片，發現圖片中的透明投票箱貼有封條，上頭的日期是97年3月22日，當天正是第12屆總統、第7屆立委的選舉日。",
+        "檢索當日新聞報導資料，發現《BBC中文網》曾拍攝時任總統候選人馬英九在投票所的投票畫面。畫面中的投票箱是傳統的「硬殼式投票匭」，並非網傳的透明壓克力。",
+        "將網傳照片利用AI檢測工具「Deploy Detect」進行偵測，結果顯示，影像有99.5%的機率是由AI生成。",
+        "進一步追溯照片的生成來源，查核記者再使用多種AI檢測工具進行分析，最終在照片中偵測到OpenAI的SynthID浮水印，進一步確認該照片是透過OpenAI進行生成。",
+        "查核中心過去曾採訪中選會、新北市選委會、現場選務人員，以及多位專家學者，他們均指出投票基於匿名原則，票匭不可能是透明的，過去也從未用過透明票匭。開始投票前，也會讓民眾檢查票箱中沒有任何物品，確認沒問題才會加封。",
+        "過去每到選舉期間，都會出現相關傳言，包括2021年四大公投、2022年九合一選舉、2024年總統大選時，都有網友表示「過去是用壓克力透明票匭」，並結合2014年起改用的紙製票匭政策，散佈底部有夾層可能藏票、選舉被操控的陰謀論。",
+        "近年社群媒體Threads引入「Meta AI」的問答機制，也發生AI引用錯誤資料，回覆網友「台灣的投票箱以前真的是透明壓克力」的回答，可能造成傳言誤解更加擴大。"
+      ],
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "text": "查核點：2008年用的是壓克力投票箱嗎？",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "text": "使用的是傳統的硬殼式投票匭，網傳圖片是AI生成",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "查核中心觀察網傳圖片，發現圖片中的透明投票箱貼有封條，上頭的日期是97年3月22日，當天正是第12屆總統、第7屆立委的選舉日。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "檢索當日新聞報導資料，發現《"
+            },
+            {
+              "text": "BBC中文網"
+            },
+            {
+              "text": "》曾拍攝時任總統候選人馬英九在投票所的投票畫面。"
+            },
+            {
+              "text": "畫",
+              "bold": true
+            },
+            {
+              "text": "面",
+              "bold": true
+            },
+            {
+              "text": "中",
+              "bold": true
+            },
+            {
+              "text": "的",
+              "bold": true
+            },
+            {
+              "text": "投",
+              "bold": true
+            },
+            {
+              "text": "票",
+              "bold": true
+            },
+            {
+              "text": "箱",
+              "bold": true
+            },
+            {
+              "text": "是",
+              "bold": true
+            },
+            {
+              "text": "傳",
+              "bold": true
+            },
+            {
+              "text": "統",
+              "bold": true
+            },
+            {
+              "text": "的",
+              "bold": true
+            },
+            {
+              "text": "「",
+              "bold": true
+            },
+            {
+              "text": "硬",
+              "bold": true
+            },
+            {
+              "text": "殼",
+              "bold": true
+            },
+            {
+              "text": "式",
+              "bold": true
+            },
+            {
+              "text": "投",
+              "bold": true
+            },
+            {
+              "text": "票",
+              "bold": true
+            },
+            {
+              "text": "匭",
+              "bold": true
+            },
+            {
+              "text": "」",
+              "bold": true
+            },
+            {
+              "text": "，",
+              "bold": true
+            },
+            {
+              "text": "並",
+              "bold": true
+            },
+            {
+              "text": "非",
+              "bold": true
+            },
+            {
+              "text": "網",
+              "bold": true
+            },
+            {
+              "text": "傳",
+              "bold": true
+            },
+            {
+              "text": "的",
+              "bold": true
+            },
+            {
+              "text": "透",
+              "bold": true
+            },
+            {
+              "text": "明",
+              "bold": true
+            },
+            {
+              "text": "壓",
+              "bold": true
+            },
+            {
+              "text": "克",
+              "bold": true
+            },
+            {
+              "text": "力",
+              "bold": true
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4454-3.jpg",
+            "alt": "總統馬英九2008年投票時的照片，票匭是傳統硬殼票匭。圖／翻攝BBC中文網"
+          },
+          "caption": "總統馬英九2008年投票時的照片，票匭是傳統硬殼票匭。圖／翻攝BBC中文網"
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "將網傳照片利用AI檢測工具「"
+            },
+            {
+              "text": "Deploy Detect",
+              "href": "https://deploy.com/detect/x1wWwx"
+            },
+            {
+              "text": "」進行偵測，結果顯示，影像有99.5%的機率是由AI生成。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "進一步追溯照片的生成來源，查核記者再使用多種AI檢測工具進行分析，"
+            },
+            {
+              "text": "最",
+              "bold": true
+            },
+            {
+              "text": "終",
+              "bold": true
+            },
+            {
+              "text": "在",
+              "bold": true
+            },
+            {
+              "text": "照",
+              "bold": true
+            },
+            {
+              "text": "片",
+              "bold": true
+            },
+            {
+              "text": "中",
+              "bold": true
+            },
+            {
+              "text": "偵",
+              "bold": true
+            },
+            {
+              "text": "測",
+              "bold": true
+            },
+            {
+              "text": "到",
+              "bold": true
+            },
+            {
+              "text": "O",
+              "bold": true
+            },
+            {
+              "text": "p",
+              "bold": true
+            },
+            {
+              "text": "e",
+              "bold": true
+            },
+            {
+              "text": "n",
+              "bold": true
+            },
+            {
+              "text": "A",
+              "bold": true
+            },
+            {
+              "text": "I",
+              "bold": true
+            },
+            {
+              "text": "的",
+              "bold": true
+            },
+            {
+              "text": "S",
+              "bold": true
+            },
+            {
+              "text": "y",
+              "bold": true
+            },
+            {
+              "text": "n",
+              "bold": true
+            },
+            {
+              "text": "t",
+              "bold": true
+            },
+            {
+              "text": "h",
+              "bold": true
+            },
+            {
+              "text": "I",
+              "bold": true
+            },
+            {
+              "text": "D",
+              "bold": true
+            },
+            {
+              "text": "浮",
+              "bold": true
+            },
+            {
+              "text": "水",
+              "bold": true
+            },
+            {
+              "text": "印",
+              "bold": true
+            },
+            {
+              "text": "，",
+              "bold": true
+            },
+            {
+              "text": "進",
+              "bold": true
+            },
+            {
+              "text": "一",
+              "bold": true
+            },
+            {
+              "text": "步",
+              "bold": true
+            },
+            {
+              "text": "確",
+              "bold": true
+            },
+            {
+              "text": "認",
+              "bold": true
+            },
+            {
+              "text": "該",
+              "bold": true
+            },
+            {
+              "text": "照",
+              "bold": true
+            },
+            {
+              "text": "片",
+              "bold": true
+            },
+            {
+              "text": "是",
+              "bold": true
+            },
+            {
+              "text": "透",
+              "bold": true
+            },
+            {
+              "text": "過",
+              "bold": true
+            },
+            {
+              "text": "O",
+              "bold": true
+            },
+            {
+              "text": "p",
+              "bold": true
+            },
+            {
+              "text": "e",
+              "bold": true
+            },
+            {
+              "text": "n",
+              "bold": true
+            },
+            {
+              "text": "A",
+              "bold": true
+            },
+            {
+              "text": "I",
+              "bold": true
+            },
+            {
+              "text": "進",
+              "bold": true
+            },
+            {
+              "text": "行",
+              "bold": true
+            },
+            {
+              "text": "生",
+              "bold": true
+            },
+            {
+              "text": "成",
+              "bold": true
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "https://tfc-taiwan.org.tw/wp-content/uploads/2026/12/4454-4.jpg",
+            "alt": "網路流傳的壓克力票匭圖片，經檢查確認是AI生成。"
+          },
+          "caption": "網路流傳的壓克力票匭圖片，經檢查確認是AI生成。"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "content": [
+            {
+              "text": "過去從未用過透明票匭，網路傳言搭配AI擴大網友誤解",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "查核中心過去曾"
+            },
+            {
+              "text": "採訪",
+              "href": "https://tfc-taiwan.org.tw/fact-check-reports/migration-6708/"
+            },
+            {
+              "text": "中選會、新北市選委會、現場選務人員，以及多位專家學者，他們均指出"
+            },
+            {
+              "text": "投",
+              "bold": true
+            },
+            {
+              "text": "票",
+              "bold": true
+            },
+            {
+              "text": "基",
+              "bold": true
+            },
+            {
+              "text": "於",
+              "bold": true
+            },
+            {
+              "text": "匿",
+              "bold": true
+            },
+            {
+              "text": "名",
+              "bold": true
+            },
+            {
+              "text": "原",
+              "bold": true
+            },
+            {
+              "text": "則",
+              "bold": true
+            },
+            {
+              "text": "，",
+              "bold": true
+            },
+            {
+              "text": "票",
+              "bold": true
+            },
+            {
+              "text": "匭",
+              "bold": true
+            },
+            {
+              "text": "不",
+              "bold": true
+            },
+            {
+              "text": "可",
+              "bold": true
+            },
+            {
+              "text": "能",
+              "bold": true
+            },
+            {
+              "text": "是",
+              "bold": true
+            },
+            {
+              "text": "透",
+              "bold": true
+            },
+            {
+              "text": "明",
+              "bold": true
+            },
+            {
+              "text": "的",
+              "bold": true
+            },
+            {
+              "text": "，",
+              "bold": true
+            },
+            {
+              "text": "過",
+              "bold": true
+            },
+            {
+              "text": "去",
+              "bold": true
+            },
+            {
+              "text": "也",
+              "bold": true
+            },
+            {
+              "text": "從",
+              "bold": true
+            },
+            {
+              "text": "未",
+              "bold": true
+            },
+            {
+              "text": "用",
+              "bold": true
+            },
+            {
+              "text": "過",
+              "bold": true
+            },
+            {
+              "text": "透",
+              "bold": true
+            },
+            {
+              "text": "明",
+              "bold": true
+            },
+            {
+              "text": "票",
+              "bold": true
+            },
+            {
+              "text": "匭",
+              "bold": true
+            },
+            {
+              "text": "。開始投票前，也會讓民眾檢查票箱中沒有任何物品，確認沒問題才會加封。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "過去每到選舉期間，都會出現相關傳言，包括"
+            },
+            {
+              "text": "2021年四大公投",
+              "href": "https://tfc-taiwan.org.tw/?s=%E9%80%8F%E6%98%8E"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "2022年九合一選舉",
+              "href": "https://tfc-taiwan.org.tw/fact-check-reports/migration-8493/"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "2024年總統大選",
+              "href": "https://tfc-taiwan.org.tw/fact-check-reports/migration-10049/"
+            },
+            {
+              "text": "時，都有網友表示「過去是用壓克力透明票匭」，並結合2014年起改用的"
+            },
+            {
+              "text": "紙製票匭",
+              "href": "https://web.cec.gov.tw/central/article/40944"
+            },
+            {
+              "text": "政策，散佈"
+            },
+            {
+              "text": "底部有夾層",
+              "href": "https://tfc-taiwan.org.tw/fact-check-reports/migration-10153/"
+            },
+            {
+              "text": "可能藏票、選舉被操控的陰謀論。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "近年社群媒體Threads引入「Meta AI」的問答機制，也發生"
+            },
+            {
+              "text": "AI引用錯誤資料",
+              "href": "https://tfc-taiwan.org.tw/threads-meta-ai-misinformation/#:~:text=AI%E7%AB%9F%E5%9B%9E%E7%AD%94%E3%80%8C-,%E5%8F%B0%E7%81%A3%E7%9A%84%E6%8A%95%E7%A5%A8%E7%AE%B1%E4%BB%A5%E5%89%8D%E7%9C%9F%E7%9A%84%E6%98%AF%E9%80%8F%E6%98%8E%E5%A3%93%E5%85%8B%E5%8A%9B,-%E3%80%8D%EF%BC%8C%E7%94%9A%E8%87%B3%E9%82%84%E6%8F%90%E5%88%B0"
+            },
+            {
+              "text": "，回覆網友「台灣的投票箱以前真的是透明壓克力」的回答，可能造成傳言誤解更加擴大。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "台灣事實查核中心原始查核報告",
+      "note": "原始報告編號4454。",
+      "href": "https://tfc-taiwan.org.tw/fact-check-reports/ai-generated-acrylic-ballot-box/"
+    }
+  ],
+  "relatedSlugs": [],
+  "imageCaption": "網路流傳AI生成的「壓克力透明票匭圖片」誤導視聽",
+  "summaryBlocks": [
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "九合一選舉過後，針對選務討論不斷。近期網路流傳，台灣過去投票就是用「透明壓克力票匭」，並附上一張2008年投票的照片佐證。事實上，基於秘密投票原則，台灣從未使用過透明票匭，2014年會改為紙製票匭，主要是為了搬運及成本考量。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "一、網傳圖片日期為民國97年，正值2008年總統大選。查詢過去報導，發現曾有媒體刊登時任候選人馬英九的投票照片，照片中的投票箱是不透明的「硬殼式投票匭」。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "二、網傳圖片經過檢測，偵測到SynthID浮水印，是由AI生成的假照片。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "三、不論是中選會、選委會、選務人員、專家學者均多次強調，因為秘密投票原則，台灣從未使用過透明票匭，開始投票前也會請民眾檢查票箱內有無異物，確認沒問題才會加封。"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "content": [
+        {
+          "text": "每逢選舉年，「透明票匭」的傳言都會在網路上流傳，近期甚至AI問答引用錯誤資料，可能擴大加速錯誤資訊傳播。"
+        }
+      ]
+    }
+  ]
+}

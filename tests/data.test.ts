@@ -50,7 +50,8 @@ test('all listing references resolve to unique, matching report files and local 
 });
 
 test('latest reports follow the requested editorial order and existing editorial content remains ready', () => {
-  assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => item.slug), [
+  assert.deepEqual(data.sections.reports.items.slice(0, 16).map(item => item.slug), [
+    'ai-generated-acrylic-ballot-box',
     'taichung-vote-count-crossover-misinterpretation',
     'chiang-ho-vote-tally-error-corrected',
     'kaohsiung-referendum-vote-counting-controversy',
@@ -67,7 +68,8 @@ test('latest reports follow the requested editorial order and existing editorial
     'taichung-nantun-election-vote-counting-irregularity-corrected',
     'tucheng-election-dispute-not-ballot-theft',
   ]);
-  assert.deepEqual(data.sections.reports.items.slice(0, 15).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+  assert.deepEqual(data.sections.reports.items.slice(0, 16).map(item => data.stories.find(story => story.slug === item.slug)?.date), [
+    '2026-12-16',
     '2026-12-08',
     '2026-12-04',
     '2026-12-04',
@@ -169,7 +171,7 @@ test('search supports Chinese, normalization, multiple terms, category, and no r
 });
 
 test('provided covers match reports while unfilled dates stay absent', () => {
-  assert.equal(data.stories.length, 82);
+  assert.equal(data.stories.length, 83);
   assert.equal(data.stories.filter(story => story.date === null).length, 1);
   assert.equal(data.stories.filter(story => story.image?.src.startsWith('/images/covers/')).length, 26);
   assert.equal(data.stories.find(story => story.slug === 'ai-edited-image-of-yangliu-on-time-magazine-cover')?.image?.src, '/images/covers/ai-edited-image-of-yangliu-on-time-magazine-cover.jpg');
