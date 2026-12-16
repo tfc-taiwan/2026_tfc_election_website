@@ -3,11 +3,11 @@
   "isMock": false,
   "slug": "reject-deepfake-election-disinformation-self-regulation-charter",
   "seo": {
-    "title": "「維護選舉公平，拒絕深偽造假」自律公約｜2026 選舉工具箱",
+    "title": "維護選舉公平，拒絕AI深偽造假｜自律公約｜2026 選舉工具箱",
     "description": "台灣事實查核中心倡議：政治人物承諾不以AI深偽攻擊對手。",
     "image": {
       "src": "/images/og/home.png",
-      "alt": "2026 選舉工具箱：維護選舉公平，拒絕深偽造假自律公約",
+      "alt": "2026 選舉工具箱：維護選舉公平，拒絕AI深偽造假｜自律公約",
       "width": 1200,
       "height": 630,
       "type": "image/png"
@@ -17,7 +17,7 @@
   },
   "kind": "analysis",
   "category": "深偽倡議",
-  "title": "「維護選舉公平，拒絕深偽造假」自律公約",
+  "title": "維護選舉公平，拒絕AI深偽造假｜自律公約",
   "finding": "台灣事實查核中心倡議：政治人物承諾不以AI深偽攻擊對手。",
   "tags": [
     "選舉工具箱"
@@ -523,81 +523,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "supporting-organizations",
-      "title": "倡議響應組織",
-      "paragraphs": [
-        "有線電視衛星公會自律委員會：主委沈建宏（東森副總）\n台灣網路新聞自律聯盟：副召集人陳俍任\n記者協會：會長吳銘軒\n卓新基金會：執行長陳靜雲\n台灣媒體觀察教育基金會：執行長蔡蕙如\n中央通訊社：社長胡婉玲\n中央廣播電台\n公視：新聞部經理屠乃瑋、\n華視：新聞台台長蔡莞瑩、\n台語台：新聞部經理許恆慈、\n客家台：新聞部經理林玟伶\nTaiwan +: 執行長何國華"
-      ],
-      "blocks": [
-        {
-          "type": "list",
-          "ordered": false,
-          "items": [
-            [
-              {
-                "text": "有線電視衛星公會自律委員會：主委沈建宏（東森副總）"
-              }
-            ],
-            [
-              {
-                "text": "台灣網路新聞自律聯盟：副召集人陳俍任"
-              }
-            ],
-            [
-              {
-                "text": "記者協會：會長吳銘軒"
-              }
-            ],
-            [
-              {
-                "text": "卓新基金會：執行長陳靜雲"
-              }
-            ],
-            [
-              {
-                "text": "台灣媒體觀察教育基金會：執行長蔡蕙如"
-              }
-            ],
-            [
-              {
-                "text": "中央通訊社：社長胡婉玲"
-              }
-            ],
-            [
-              {
-                "text": "中央廣播電台"
-              }
-            ],
-            [
-              {
-                "text": "公視：新聞部經理屠乃瑋、"
-              }
-            ],
-            [
-              {
-                "text": "華視：新聞台台長蔡莞瑩、"
-              }
-            ],
-            [
-              {
-                "text": "台語台：新聞部經理許恆慈、"
-              }
-            ],
-            [
-              {
-                "text": "客家台：新聞部經理林玟伶"
-              }
-            ],
-            [
-              {
-                "text": "Taiwan +: 執行長何國華"
-              }
-            ]
-          ]
-        }
-      ]
     }
   ],
   "sources": [
@@ -607,5 +532,110 @@
       "href": "https://tfc-taiwan.org.tw/italian-political-parties-pledge-no-deepfakes-in-election-campaigns/"
     }
   ],
-  "relatedSlugs": []
+  "relatedSlugs": [],
+  "presentation": {
+    "showReportMetadata": false,
+    "showSummary": false
+  },
+  "organizationGroups": [
+    {
+      "id": "co-initiating-organizations",
+      "title": "共同發起組織",
+      "organizations": [
+        {
+          "name": "台灣事實查核教育基金會（台灣事實查核中心）",
+          "logo": {
+            "src": "/images/organizations/tfc-484ffb4ad33f.png",
+            "alt": "台灣事實查核教育基金會（台灣事實查核中心） Logo"
+          }
+        },
+        {
+          "name": "MyGoPen",
+          "logo": {
+            "src": "/images/organizations/mygopen-1cba177e521e.png",
+            "alt": "MyGoPen Logo"
+          }
+        },
+        {
+          "name": "Cofacts",
+          "logo": {
+            "src": "/images/organizations/cofacts-f4808a2beec8.png",
+            "alt": "Cofacts Logo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supporting-organizations",
+      "title": "響應組織",
+      "description": "截至10月29日，共有9家民間及產業組織響應",
+      "organizations": [
+        {
+          "name": "財團法人民間司法改革基金會",
+          "logo": {
+            "src": "/images/organizations/judicial-reform-da47071e4686.png",
+            "alt": "財團法人民間司法改革基金會 Logo"
+          }
+        },
+        {
+          "name": "中華民國衛星廣播電視事業商業同業公會",
+          "logo": {
+            "src": "/images/organizations/stba-d957f7a90e3d.png",
+            "alt": "中華民國衛星廣播電視事業商業同業公會 Logo"
+          }
+        },
+        {
+          "name": "台灣網路新聞自律聯盟",
+          "logo": {
+            "src": "/images/organizations/tason-a17d1aa69087.png",
+            "alt": "台灣網路新聞自律聯盟 Logo"
+          }
+        },
+        {
+          "name": "台灣新聞記者協會",
+          "logo": {
+            "src": "/images/organizations/taiwan-journalists-05ace6d04159.png",
+            "alt": "台灣新聞記者協會 Logo"
+          },
+          "logoLayout": "wide"
+        },
+        {
+          "name": "卓越新聞獎基金會",
+          "logo": {
+            "src": "/images/organizations/excellent-journalism-553025f20c8a.png",
+            "alt": "卓越新聞獎基金會 Logo"
+          }
+        },
+        {
+          "name": "台灣媒體觀察教育基金會",
+          "logo": {
+            "src": "/images/organizations/media-watch-e7b1ff0a5f40.png",
+            "alt": "台灣媒體觀察教育基金會 Logo"
+          }
+        },
+        {
+          "name": "臺灣網路治理論壇",
+          "logo": {
+            "src": "/images/organizations/twigf-da115d9eda8b.png",
+            "alt": "臺灣網路治理論壇 Logo"
+          },
+          "logoLayout": "wide"
+        },
+        {
+          "name": "社團法人中華民國自主學習促進會",
+          "logo": {
+            "src": "/images/organizations/self-directed-learning-4f2df4937640.png",
+            "alt": "社團法人中華民國自主學習促進會 Logo"
+          }
+        },
+        {
+          "name": "半導體科研青年論壇",
+          "logo": {
+            "src": "/images/organizations/semiconductor-youth-9ce7fd4f8ce8.png",
+            "alt": "半導體科研青年論壇 Logo"
+          }
+        }
+      ]
+    }
+  ]
 }

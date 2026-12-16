@@ -169,4 +169,4 @@ SITE_URL=https://tfc-taiwan.org.tw PUBLIC_BASE_PATH=/election2026/ npm run build
 - 正式 Worker：`tfc-election2026`，正式路徑為 https://tfc-taiwan.org.tw/election2026/ 。
 - 正式 profile 不顯示預覽／示範提示，已核准的主要文章可供搜尋引擎索引。測試 profile 保留測試提示及 meta／HTTP noindex；兩者都維持正式 canonical 網址。
 - 舊版公約摘要頁保留 noindex，完整公約文章開放索引。搜尋／錯誤／JSON 頁面仍維持原有的索引限制。
-- 完成設定準備後，推送 `main` 自動更新獨立驗收 Worker；驗收後將修訂合併到 `prod` 才會觸發正式發佈。正式流程只更新 Worker 版本，保留既有正式路由。
+- 完成設定準備後，將審核通過的修訂合併到 `deploy/2026-election-v11` 才會觸發正式發佈；只推測試分支不會發佈正式 Worker。

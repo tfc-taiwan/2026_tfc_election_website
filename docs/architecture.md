@@ -19,7 +19,9 @@ Worker 在同網域子路徑提供檔案，不讓瀏覽器跳到 `workers.dev`�
 ## 資料與頁面
 
 - `data/listings.json`：首頁各區塊、卡片、導覽、SEO；`sections.infographics.items` 是圖卡組與每張圖的圖片、替代文字、說明，首頁預覽、lightbox 與圖卡專頁皆讀同一處。每張圖卡的穩定網址為 `/election2026/infographics/<slug>/<從 1 開始的張數>`，分享只使用專頁網址，不分享圖片檔網址。Web Share API 僅傳 `url`，避免系統「複製」把說明文字接在網址後面；Worker 將此前誤產生的連結轉回正確圖卡。
-- `data/reports/<slug>.json`：每篇查核、解析或教學的完整正文與 SEO。一篇一檔，`slug` 與列表對應。
+- `sections.reports.pinnedSlugs`：依陣列順序置頂文章；僅在文章所屬分類顯示，非查核說明文章不會混入「全部」報告列表。搜尋仍依關鍵字篩選，新增同分類報告會排在置頂文章之後。
+- `data/reports/<slug>.json`：每篇查核、解析或教學的完整正文與 SEO。一篇一檔，`slug` 與列表對應。`bodySections` 存在時，正文依其原文區塊順序呈現，取代摘要與背景／查核範本及頁尾結果圖例。辯論會報告保留原文的查證結果用語，可用 `verdictGuideSlug` 指向結果說明文章；頁尾會顯示該說明連結，取代一般查核的四分類圖例。
+- 原站文章的首圖與內文首張圖卡可不同：`stories[].image` 用於列表卡片，文章 `seo.image` 用於分享；文章 `image` 保留原文開頭圖卡。匯入時分別對應來源，不互相覆寫。
 - React 依 JSON 渲染；建置時同一組元件預先產生每條文章網址的 HTML，讓首次請求、分享預覽、無 JavaScript 閱讀都可取得正文。
 - 圖片放 `public/images/`；JSON 仍使用 `/images/...` 作為來源格式，呈現層將它轉換為部署前綴下的網址。
 - 搜尋送回原網站：`GET https://tfc-taiwan.org.tw/?s=<關鍵字>`。本專區的地方選舉／公投按鈕只篩選本地列表。
@@ -39,13 +41,11 @@ Cloudflare Static Assets 與 Worker 同版發佈。更新 `data/` 時先執行 c
 | 測試 | `tfc-election2026-preview` | `https://tfc-election2026-preview.tfc-taiwan-org.workers.dev/election2026/` | `npm run build:worker:preview` |
 | 正式 | `tfc-election2026` | `https://tfc-taiwan.org.tw/election2026/` | `npm run build:worker:production` |
 
-`.github/workflows/deploy-worker.yml` 在 PR 執行資料測試、根路徑建置與 SSR 測試；推送 `main` 或手動選取 `main` 執行時，檢查通過後以 preview profile 建置並部署至 `wrangler.preview.jsonc`。測試 Worker 沒有正式網域路由、保留測試提示，所有頁面的 robots meta 與 Worker HTTP header 都是 noindex；即使頁面已獲准正式發布，測試站也不會開放索引。
+`.github/workflows/deploy-worker.yml` 在 PR 執行資料測試、根路徑建置與 SSR 測試；推送 `main`、`review/v10-infographic-galleries` 或 `review/v11-local-preview` 時，檢查通過後以 preview profile 建置並部署至 `wrangler.preview.jsonc`。測試 Worker 沒有正式網域路由、保留測試提示，所有頁面的 robots meta 與 Worker HTTP header 都是 noindex；即使頁面已獲准正式發布，測試站也不會開放索引。
 
-`.github/workflows/deploy-election2026-production.yml` 只在推送 `prod` 或手動選取 `prod` 執行時發布，以 production profile 建置，再使用 `wrangler.jsonc` 上傳及啟用既有正式 Worker 的程式版本。正式路由已於 2026-10-22 設定；CI 使用 `wrangler versions upload` 與 `wrangler versions deploy`，保留既有 `/election2026` 及 `/election2026/*`，不重設 DNS 或 routes。正式版不顯示測試提示；已核准文章為 `isMock: false`、可索引文章為 `seo.noindex: false`。舊版 `deepfake-pledge` 摘要頁保留 noindex 避免與完整公約文章重複；搜尋、錯誤、原始 JSON 等頁面仍不索引。
+`.github/workflows/deploy-election2026-production.yml` 只在推送 `deploy/2026-election-v11` 時執行，以 production profile 建置，先確認既有 `/election2026` 正式路由回傳網站資料，再使用 `wrangler versions upload` 與 `wrangler versions deploy` 發佈 `wrangler.jsonc` 指定的 Worker 版本；一般內容發布不修改網域路由。正式版不顯示測試提示；已核准文章為 `isMock: false`、可索引文章為 `seo.noindex: false`。舊版 `deepfake-pledge` 摘要頁保留 noindex 避免與完整公約文章重複；搜尋、錯誤、原始 JSON 等頁面仍不索引。
 
-驗收流程使用 GitHub `preview` environment，正式流程使用 `production` environment；共用限 TFC 帳號 Workers 指令碼編輯權限的 repository secret `CLOUDFLARE_API_TOKEN`。Worker 由各自的 Wrangler 設定決定；兩個日常部署流程都不需要 DNS 或 zone 路由編輯權限。
-
-日常操作：先推送 `main`，檢查獨立驗收網址；確認後以 PR 將 `main` 合併至 `prod`，自動發布正式站。手動重跑須選擇正確分支，production job 另以 `github.ref` 限制只能發布 `prod`。舊的 `deploy/2026-election-v11` 保留作歷史參考，不再是日常發布分支。
+兩個流程保留目前已可用的 GitHub `preview` environment 作為部署憑證來源；這個 environment 名稱不決定部署到哪個 Worker。Worker 由各自的 Wrangler 設定決定。正式憑證仍須具有既有 TFC zone Worker route 的權限；測試部署不需要更改正式路由。
 
 每次 Worker 建置會執行 `scripts/verify-release-build.mjs <profile>`，檢查 Worker 不共用、測試無正式 routes、各 profile 的提示與索引設定。每次部署後執行 `scripts/verify-deployment.mjs <origin> <profile>`，確認遠端列表與每篇完整文章 JSON 都與該修訂完全一致，並檢查首頁、列表、文章、封面與 404。準備正式發布設定不等於已正式部署；正式發佈仍需使用者明確授權。
 
